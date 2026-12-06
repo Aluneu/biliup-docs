@@ -1,3 +1,7 @@
+---
+description: 在 Linux 上用 npm 预编译二进制、Docker 或 Python 绑定安装 biliup 并启动 WebUI。
+---
+
 # Linux 安装教程
 
 ::: info

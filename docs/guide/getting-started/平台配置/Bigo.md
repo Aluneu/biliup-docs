@@ -1,3 +1,7 @@
+---
+description: 在 biliup 中录制 Bigo 直播，默认下载器与常见问题。
+---
+
 ::: info
 * 直播间链接格式：`https://www.bigo.tv/123456`（123456 为频道号）。
 * Bigo **无需特殊配置**，默认下载器 `mesio` 即可录制。

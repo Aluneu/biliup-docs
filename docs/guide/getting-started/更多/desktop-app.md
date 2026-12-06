@@ -1,3 +1,7 @@
+---
+description: biliup 桌面版与 biliup-app 的区别、安装方式与各自适用场景。
+---
+
 # 桌面端：biliup 桌面版与 biliup-app
 
 biliup 有两个**用途完全不同**的桌面程序，都基于 [Tauri](https://tauri.app/)，别混用：

@@ -1,3 +1,7 @@
+---
+description: Rust 工作区结构、编译运行、REST 路由注册与弹幕协议的开发指南。
+---
+
 # Rust CLI 开发
 
 biliup 的核心逻辑（`biliup`、`biliup-cli`、`danmaku`）均使用 **Rust** 编写，提供高性能的直播下载、上传和弹幕录制能力。

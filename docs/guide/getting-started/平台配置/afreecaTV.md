@@ -1,3 +1,7 @@
+---
+description: 在 biliup 中录制 AfreecaTV 直播，链接格式、下载器选择与常见问题。
+---
+
 ::: info
 * 直播间链接格式：`https://play.afreecatv.com/用户名/123456`（用户名为主播 ID，123456 为频道号）。
 * 默认下载器 `mesio` 即可录制。

@@ -1,3 +1,7 @@
+---
+description: 在 biliup 中录制 Picarto 直播，走 streamlink 或 yt-dlp 的配置方式。
+---
+
 ::: info
 * 直播间链接格式（通常为）：`https://picarto.tv/频道名`（频道名为主播用户名）。
 * 默认下载器 `mesio` 即可录制；如不可用，可尝试 `streamlink` 或 `ffmpeg` 下载器。

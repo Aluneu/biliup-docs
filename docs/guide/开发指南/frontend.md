@@ -1,3 +1,7 @@
+---
+description: Next.js 16 App Router 前端结构、开发命令，以及新增页面与路由的约定。
+---
+
 # 前端开发（Next.js）
 
 biliup 的 WebUI 是仓库根目录下的一个 **Next.js 16（App Router）+ React 19 + TypeScript** 工程，构建时**静态导出**到 `out/`，再由 Rust 后端用 `rust-embed` 内嵌托管。
@@ -79,13 +83,16 @@ npm run dev
 biliup/
 ├── app/                    # Next.js App Router 源码
 │   ├── (app)/              # 登录后的主界面
-│   │   ├── page.tsx        # 控制台
+│   │   ├── page.tsx        # 概览（旧称「控制台」）
+│   │   ├── monitor/        # 监控大屏
 │   │   ├── streamers/      # 直播管理
-│   │   ├── workbench/      # 剪辑台
+│   │   ├── sessions/       # 媒体库
+│   │   ├── workbench/      # 剪辑台（项目库在 workbench/projects）
+│   │   ├── outputs/        # 压制与导出（/renders 为跳转页）
 │   │   ├── upload-manager/ # 投稿管理
-│   │   ├── renders/        # 压制任务（v1.3.0 新增）
 │   │   ├── upload-queue/   # 上传队列（v1.3.0 新增）
-│   │   ├── nodes/          # Fleet 节点
+│   │   ├── nodes/          # Fleet 节点（从「任务平台」进入）
+│   │   ├── runtime/        # 运行状态（日志在 runtime/logs）
 │   │   └── users/          # 用户管理
 │   ├── (auth)/login/       # 登录 / 首次注册
 │   ├── lib/                # API 客户端与工具函数

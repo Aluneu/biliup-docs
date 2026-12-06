@@ -1,3 +1,7 @@
+---
+description: biliup 的分层架构，Rust 后端、内嵌 Next.js 前端与 Python API 绑定各层的职责。
+---
+
 # 系统架构
 
 biliup 采用 **Rust 后端（内嵌 Next.js 前端）+ Python API 绑定** 的架构，各层职责清晰、可独立开发。
@@ -192,7 +196,7 @@ biliup 有两个基于 [Tauri](https://tauri.app/) 的桌面程序，用途不�
 
 | 形态 | 说明 | 源码 |
 |---|---|---|
-| **biliup 桌面版** | Tauri v2 外壳，**进程内启动 `biliup server`**，窗口里打开 WebUI；安装包内置 FFmpeg 与 `render-tools/` 字体；版本跟随主项目（当前 `1.3.0`），目前只出 Windows 安装包 | 主仓库 `tauri-app/` |
+| **biliup 桌面版** | Tauri v2 外壳，**进程内启动 `biliup server`**，窗口里打开 WebUI；安装包内置 FFmpeg 与 `render-tools/` 字体；版本跟随主项目（当前 `1.3.8`），目前只出 Windows 安装包 | 主仓库 `tauri-app/` |
 | **biliup-app** | 独立的 B站投稿 / 稿件管理客户端，不负责录制；独立版本号（`app-v*`），覆盖 Windows / macOS / Linux | [biliup-app-new](https://github.com/biliup/biliup-app-new) 独立仓库 |
 
 > 两种桌面程序都**没有** sidecar 子进程：服务直接跑在桌面进程里。详见[桌面端](/guide/getting-started/更多/desktop-app.html)。

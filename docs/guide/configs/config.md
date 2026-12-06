@@ -1,3 +1,7 @@
+---
+description: biliup 命令行完整参考，server、upload、edit、append、season、node 等子命令与全部参数。
+---
+
 # CLI 命令行参考
 
 获取命令帮助：`biliup --help`
@@ -13,6 +17,7 @@ Commands:
   upload     上传视频
   append     是否要对某稿件追加视频
   show       打印视频详情
+  edit       编辑已有稿件，只修改显式指定的字段
   comments   查看视频评论
   reply      回复视频评论，默认只打印将要回复的内容
   dump-flv   输出flv元数据
@@ -147,6 +152,7 @@ biliup upload [OPTIONS] [VIDEO_PATH]...
 | `--submit` | `app`/`web`/`b-cut-android` | 提交接口 | `app` |
 | `-l, --line` | `UploadLine` | 上传线路（见下方可选值） | 自动选择 |
 | `--limit` | `usize` | 单视频文件最大并发上传数 | `3` |
+| `--chunk-size` | `String` | 上传分片大小，支持 `K` / `M` / `G` 后缀（如 `100M`）。不填时使用服务端返回值；v1.3.7 起可用 | 服务端返回值 |
 | `--copyright` | `u8` | 版权：`1`=自制 `2`=转载 | `1` |
 | `--source` | `String` | 转载来源（`copyright=2` 时需填写） | — |
 | `--tid` | `u16` | 投稿分区 ID（如 `171`=电子竞技） | `171` |
@@ -217,6 +223,7 @@ biliup append [OPTIONS] --vid <VID> <VIDEO_PATH>...
 | `--submit` | `app`/`web`/`b-cut-android` | 提交接口 | `app` |
 | `-l, --line` | `UploadLine` | 上传线路（同 upload） | 自动选择 |
 | `--limit` | `usize` | 单视频文件最大并发上传数 | `3` |
+| `--chunk-size` | `String` | 上传分片大小，支持 `K` / `M` / `G` 后缀（如 `100M`）。不填时使用服务端返回值；v1.3.7 起可用 | 服务端返回值 |
 | Studio 字段 | — | 同 upload 命令的 `--title`/`--tag`/`--desc` 等 | — |
 
 示例：
@@ -242,6 +249,58 @@ biliup show <VID>
 ```bash
 biliup show BV1xx411x7xx
 biliup show av12345678
+```
+
+---
+
+## edit - 编辑已有稿件
+
+```bash
+biliup edit <VID> [OPTIONS]
+```
+
+v1.3.8 新增。以**线上现有稿件为基准**做增量修改：只提交你显式写出的字段，其余字段保持原样，不会被投稿默认值覆盖。所以要清空简介或动态，请显式传空字符串（`--desc ""`）。
+
+| 参数 | 类型 | 说明 | 默认值 |
+|------|------|------|--------|
+| `<VID>` | `Vid` | 稿件 AV 或 BV 号（**必填**） | — |
+| `--title` | `String` | 视频标题 | — |
+| `--desc` | `String` | 视频简介（纯文本；传空字符串可清空） | — |
+| `--tag` | `String` | 标签，逗号分隔；**替换**原有标签 | — |
+| `--cover` | `String` | 封面：本地图片路径或已上传的封面 URL | — |
+| `--tid` | `u16` | 投稿分区 | — |
+| `--tid-v2` | `u32` | 新版投稿分区 | — |
+| `--copyright` | `u8` | `1`=自制 `2`=转载 | — |
+| `--source` | `String` | 转载来源 | — |
+| `--dynamic` | `String` | 空间动态（传空字符串可清空） | — |
+| `--interactive` | `u8` | 互动投稿：`0`=关闭 `1`=开启 | — |
+| `--mission-id` | `u32` | 活动 ID | — |
+| `--dolby` | `u8` | 杜比音效：`0`=关闭 `1`=开启 | — |
+| `--hires` | `u8` | Hi-Res 无损音质：`0`=关闭 `1`=开启 | — |
+| `--no-reprint` | `u8` | `0`=允许转载 `1`=禁止转载 | — |
+| `--is-only-self` | `u8` | 仅自己可见：`0`=关闭 `1`=开启 | — |
+| `--charging-pay` | `u8` | 充电：`0`=关闭 `1`=开启 | — |
+| `--dtime` | `u32` | 修改已定时稿件的发布时间，秒级时间戳，**须晚于现在 4 小时** | — |
+| `--to-end` | 开关 | 把定时稿件排到定时队列末尾（比其余定时稿件中最晚的一个再晚一天）；与 `--dtime` 互斥 | 关闭 |
+
+::: info 至少要给一个修改字段
+不传任何字段也不加 `--to-end` 时命令会直接报错退出——它不会把整份稿件原样重提交一遍。
+:::
+
+示例：
+
+```bash
+# 改标题与标签
+biliup edit BV1xx411x7xx --title "直播录像 12-06" --tag "直播,游戏"
+
+# 清空简介
+biliup edit BV1xx411x7xx --desc ""
+
+# 把定时稿件排到定时队列末尾
+biliup edit BV1xx411x7xx --to-end
+
+# 改定时发布时间（秒级时间戳，需晚于现在 4 小时）
+biliup edit BV1xx411x7xx --dtime 1790000000
 ```
 
 ---

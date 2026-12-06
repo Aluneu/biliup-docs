@@ -1,3 +1,7 @@
+---
+description: 在 biliup 中录制 TwitCasting 直播，链接格式与下载器选择。
+---
+
 ::: info
 * 直播间链接格式：`https://twitcasting.tv/用户名`（用户名为频道名）。
 * 支持**弹幕录制**与**密码房**录制。

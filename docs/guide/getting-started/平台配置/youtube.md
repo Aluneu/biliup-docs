@@ -1,3 +1,7 @@
+---
+description: YouTube 直播与视频的录制，RSS 订阅解析、yt-dlp 枚举与下载器选择。
+---
+
 ::: info
 * 直播间 / 频道链接格式：`https://www.youtube.com/@频道名/videos`（频道名替换为目标频道）。
 * 支持 **直播** 与 **VOD（点播/回放）** 录制，可指定回放下载日期。

@@ -17,6 +17,7 @@
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "docs:check-anchors": "node check_anchors.mjs",
+    "docs:check-meta": "node check_meta.mjs",
     "docs:check-links": "node check_links.mjs"
   },
   "devDependencies": {

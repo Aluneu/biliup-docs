@@ -1,3 +1,7 @@
+---
+description: 什么时候需要装 FFmpeg、各平台的安装方法，以及默认下载器 mesio 为何不需要它。
+---
+
 # FFmpeg 安装
 
 ::: info

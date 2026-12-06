@@ -1,3 +1,7 @@
+---
+description: 在 macOS（Intel / Apple Silicon）安装 biliup，含开机自启与 WebUI 访问。
+---
+
 # macOS 安装教程
 
 ::: info

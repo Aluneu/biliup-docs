@@ -1,3 +1,7 @@
+---
+description: 在 biliup 中录制 TTingLive 直播，走 streamlink 或 yt-dlp 的配置方式。
+---
+
 ::: info
 * TTingLive 为 biliup 支持的直播平台之一，直播间链接请参照对应平台提供的分享地址。
 * 默认下载器 `mesio` 即可录制；如不可用，可尝试 `streamlink` 或 `ffmpeg` 下载器。

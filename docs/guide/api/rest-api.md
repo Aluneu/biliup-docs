@@ -89,6 +89,11 @@ biliup server --auth
 | GET | `/v1/sessions/{id}/media` | DVR 回看流，拖动进度 |
 | GET | `/v1/sessions/{id}/thumb` | 会话缩略图 |
 | GET | `/v1/sessions/{id}/danmaku-density` | 弹幕密度曲线（10 秒一桶，含基线与高峰） |
+| POST | `/v1/sessions/{id}/share` | 生成单场录像的只读分享链接（v1.3.7） |
+
+::: info 分享链接的语义
+`POST /v1/sessions/{id}/share` 用服务端单密钥 HMAC 签名，**有效期 7 天**；签发动作本身**不写任何分享状态**（没有「分享列表」可查，也没有撤销接口）。链接校验失败或过期时返回 `404` 与「分享链接无效或已过期」。拿到链接的人只能只读回看，不需要登录，因此公开前请自行评估录像内容。
+:::
 
 ### 会话合并（v1.3.0 新增）
 
@@ -119,6 +124,35 @@ biliup server --auth
 | GET | `/v1/render-fonts/{id}` | 读取随包字体文件 |
 
 > 详见[录后合成](/guide/tutorials/post-recording-render.html)。
+
+### 成片与导出（v1.3.5 起）
+
+侧栏「压制与导出」`/outputs` 背后的接口：把合成 / 剪切片等「成片」直接发布到 B 站。
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/v1/outputs/processing` | 正在处理中的成片 |
+| POST | `/v1/outputs/{kind}/{id}/publish/preview` | 发布预览（校验标题 / 分区 / 封面等必填项）|
+| POST | `/v1/outputs/{kind}/{id}/publish` | 发布成片 |
+| POST / PUT | `/v1/outputs/{kind}/{id}/publish/covers` | 从视频截帧或上传图片生成封面 |
+| GET | `/v1/outputs/{kind}/{id}/publish/covers/{cover}` | 读取已生成的封面 |
+
+### 剪辑工作流（v1.3.5 起，前端内部）
+
+`/v1/editor/*` 是 WebUI 剪辑器与「剪辑项目库」`/workbench/projects` 用的接口，数量多（近百条）、迭代快，**不承诺对外兼容**，所以这里不逐条罗列。常用的入口有：
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET / POST | `/v1/editor/projects` | 列出 / 新建剪辑项目 |
+| GET / PUT / DELETE | `/v1/editor/projects/{id}` | 项目详情 / 保存 / 删除 |
+| GET / POST | `/v1/editor/projects/{id}/analysis` | 分析任务列表 / 发起分析 |
+| GET / POST | `/v1/editor/transcription` | 转写状态 / 下载 / 取消（`/transcription/download`、`/cancel`、`/select`）|
+| GET / POST | `/v1/editor/projects/{id}/agent` | 编辑器内 AI 助手会话（`/agent/cancel`、`/approve`、`/plan`）|
+| GET / PUT | `/v1/editor/model` | 读取 / 保存编辑器模型设置 |
+
+::: warning 依赖这套接口前先自查
+这些端点随前端改动而变，字段与路径都可能调整。要做自动化请在固定版本上验证，或改用更稳定的 `/v1/sessions/*`、`/v1/clips/*`、`/v1/outputs/*`。
+:::
 
 ### 上传队列与活动记录（v1.3.0 新增）
 

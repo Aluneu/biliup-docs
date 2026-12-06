@@ -1,3 +1,7 @@
+---
+description: biliup 支持的直播平台清单、弹幕支持情况与通用适配器（yt-dlp / streamlink）用法。
+---
+
 # 支持的直播平台
 
 ## 直播平台列表

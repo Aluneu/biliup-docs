@@ -1,3 +1,7 @@
+---
+description: biliup 三层（Rust / Python / 前端）的开发环境搭建与编译运行方式。
+---
+
 # 开发指南
 
 本指南涵盖 biliup 三大层的开发环境搭建与编译运行方式。

@@ -1,3 +1,7 @@
+---
+description: 录制不到、花屏、上传失败、WebUI 打不开等常见问题的排查顺序。
+---
+
 # 常见问题
 
 > 安装、录制、上传、WebUI、配置分类解答。如有其他问题欢迎到 [GitHub Issues](https://github.com/biliup/biliup/issues) 反馈。

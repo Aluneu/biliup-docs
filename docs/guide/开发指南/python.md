@@ -1,3 +1,7 @@
+---
+description: Python 侧收敛为 API 绑定后的用法，stream-gears 模块与调用示例。
+---
+
 # Python 开发
 
 biliup 的 Python 部分在 v1.3.0 起收敛为**纯 API 绑定**：`stream-gears` 把 Rust 核心的上传、直链下载与登录能力暴露给 Python，**不再包含录制服务、WebUI、字体或命令行入口**。

@@ -1,4 +1,5 @@
 ---
+description: 高性能直播录制与 B 站投稿工具，支持 19 个直播平台，CLI + WebUI 双形态，Rust 后端。
 layout: home
 
 title: biliup

@@ -1,3 +1,7 @@
+---
+description: 把 biliup 封装成 AI Agent 的 Skill，可用命令、调用方式与安全边界。
+---
+
 # Skill 集成（AI Agent 扩展）
 
 biliup 提供了 [Skill](https://github.com/biliup/biliup/blob/master/SKILL.md)，允许 AI Agent（如 Codex、Claude、Cursor）直接调用 biliup 命令行工具，让 Agent 成为真正的 up 主。
@@ -31,6 +35,7 @@ Skill 封装了以下 biliup CLI 子命令，Agent 可根据上下文自动选�
 | `biliup download` | 下载视频 |
 | `biliup list` | 列出所有已上传的视频 |
 | `biliup show` | 打印视频详情 |
+| `biliup edit` | 编辑已有稿件（只改显式指定的字段，v1.3.8 起） |
 | `biliup comments` | 查看视频评论 |
 | `biliup reply` | 回复视频评论 |
 | `biliup renew` | 手动验证并刷新登录信息 |

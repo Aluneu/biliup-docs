@@ -154,6 +154,34 @@ volumes:
 
 ---
 
+## 硬件编码（Intel QSV / VAAPI、NVIDIA）
+
+镜像里已经装好 FFmpeg，**在 x86_64 上还内置了 Intel 的 iHD 驱动**（`intel-media-va-driver-non-free`，v1.3.5 起补齐运行依赖）和 `intel-gpu-tools`（GPU 监控 / `intel_gpu_top` 用）。但驱动装好不等于能用——设备节点还得映射进容器：
+
+```yaml
+services:
+  biliup:
+    # …
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "44"   # 宿主机 /dev/dri/renderD128 的组 ID，用 ls -l 确认
+```
+
+NVIDIA 显卡需要宿主机装好驱动与 `nvidia-container-toolkit`，再给容器加 `runtime: nvidia`（或 `deploy.resources.reservations.devices`）。镜像本身不带 CUDA，只提供 FFmpeg 的 `h264_nvenc` 等编码器。
+
+进容器自查可用编码器：
+
+```bash
+docker exec -it <容器名> ffmpeg -hide_banner -encoders | grep -E 'h264_(qsv|vaapi|nvenc)|hevc_(qsv|vaapi|nvenc)'
+```
+
+确认无误后，WebUI「压制与导出」页的 **GPU 监控卡**（对应 `GET /v1/render-gpus`）应该能看到对应设备；看不到通常是设备没映射或权限组不对。
+
+> ⚠️ AMD / Intel 之外的老显卡、以及在 ARM 镜像上，硬件编码不一定可用，会自动回退到 CPU（`libx264` / `libx265`），只是慢一些。
+
+---
+
 ## 反向代理 + HTTPS
 
 生产环境建议通过反向代理（Nginx / Caddy）访问 WebUI，而非直接暴露端口。

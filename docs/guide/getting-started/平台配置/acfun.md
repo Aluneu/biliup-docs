@@ -1,3 +1,7 @@
+---
+description: 在 biliup 中录制 AcFun 直播，链接格式、下载器选择与常见问题。
+---
+
 ::: info
 * 直播间链接格式：`https://live.acfun.cn/live/123456`（123456 为房间号）。
 * 默认下载器 `mesio` 即可录制，无需额外安装。

@@ -83,7 +83,9 @@ CI（`.github/workflows/deploy.yml`）在构建后跑这条，死链或坏锚点
 
 - [ ] 在 `docs/guide/` 对应子目录新建 / 编辑 `.md`
 - [ ] 新页面：在 `mapping.json` 加 `"文件名.md": "显示名"`
+- [ ] 新页面：补 `description` frontmatter（会被 og:description / twitter:description 复用；改到老页面时顺手补上）
 - [ ] 内部链接用 `.html` 后缀、数清 `../`
 - [ ] 带 `#锚点` 的链接：跑 `npm run docs:check-anchors` 确认 0 问题
+- [ ] 跑 `npm run docs:check-meta`（文件级死链、mapping 覆盖、description 覆盖率，不需要构建）
 - [ ] `npm run docs:build` 通过（0 错误、无死链）
 - [ ] 推 `main` 触发自动部署
