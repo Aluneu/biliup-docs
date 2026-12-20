@@ -83,6 +83,7 @@ export default defineConfig({
       "/guide/workflow-demo/": set_sidebar('/guide/workflow-demo', false, false),
       "/guide/tutorials/": set_sidebar('/guide/tutorials', false, false),
       "/guide/开发指南/": set_sidebar('/guide/开发指南', false, false),
+      "/guide/all-docs/": set_sidebar('/guide/all-docs', false, false),
     }
   },
   vite: { plugins: [] }

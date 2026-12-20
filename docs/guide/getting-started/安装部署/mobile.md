@@ -7,7 +7,7 @@ description: biliup 移动端 App（Android / iOS）安装与使用：v1.4.0 新
 v1.4.0 起，biliup 提供官方移动端 App，和 Windows 桌面版是**同一套 Tauri v2 实现**，内核、WebUI 与数据格式完全一致。
 
 ::: tip 和 Termux 的区别
-本页讲的是**图形界面 App**。如果你想在 Android 上用命令行（脚本、无界面），请改看 [Termux 安装教程](../getting-started/安装部署/termux.md)。
+本页讲的是**图形界面 App**。如果你想在 Android 上用命令行（脚本、无界面），请改看 [Termux 安装教程](./termux.md)。
 :::
 
 ## 能做什么
@@ -62,7 +62,7 @@ App 首次启动会创建数据目录，流程与桌面版一致：
 2. **开启认证**（推荐）：首次进入 WebUI 时注册管理员账号
 3. **添加第一个直播间**：填入直播地址，或从模板快速选择
 
-数据目录结构、备份方式与桌面版相同，参见 [桌面客户端](./desktop.md)。
+数据目录结构、备份方式与桌面版相同，参见 [桌面客户端](../../advanced/desktop.md)。
 
 ## 后台保活
 
@@ -112,6 +112,6 @@ Android 默认在 App 私有目录，可在设置里改到外置存储。iOS 在
 
 ## 相关
 
-- [桌面客户端](./desktop.md)
-- [Termux 安装教程](../getting-started/安装部署/termux.md)（Android 命令行方案）
-- [安装部署总览](../getting-started/)
+- [桌面客户端](../../advanced/desktop.md)
+- [Termux 安装教程](./termux.md)（Android 命令行方案）
+- [安装部署总览](../)

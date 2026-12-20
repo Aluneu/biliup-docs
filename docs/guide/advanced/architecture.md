@@ -197,7 +197,7 @@ biliup 有两个基于 [Tauri](https://tauri.app/) 的桌面程序，用途不�
 | 形态 | 说明 | 源码 |
 |---|---|---|
 | **biliup 桌面版** | Tauri v2 外壳，**进程内启动 `biliup server`**，窗口里打开 WebUI；安装包内置 FFmpeg 与 `render-tools/` 字体；版本跟随主项目（当前 `1.4.0`），出 Windows 安装包（`.exe` / `.msi`） | 主仓库 `tauri-app/` |
-| **biliup 移动端** | 与桌面版**同一套 Tauri v2 实现**，v1.4.0 起提供 Android（`.apk` / `.aab`）与 iOS（IPA）。Android 带前台服务保活；iOS 关闭 `fleet-net`，仅单机使用。详见[移动端 App](./mobile.html) | 主仓库 `tauri-app/src-tauri/mobile/` |
+| **biliup 移动端** | 与桌面版**同一套 Tauri v2 实现**，v1.4.0 起提供 Android（`.apk` / `.aab`）与 iOS（IPA）。Android 带前台服务保活；iOS 关闭 `fleet-net`，仅单机使用。详见[移动端 App](/guide/getting-started/安装部署/mobile.html) | 主仓库 `tauri-app/src-tauri/mobile/` |
 | **biliup-app** | 独立的 B站投稿 / 稿件管理客户端，不负责录制；独立版本号（`app-v*`），覆盖 Windows / macOS / Linux | [biliup-app-new](https://github.com/biliup/biliup-app-new) 独立仓库 |
 
 > 两种桌面程序都**没有** sidecar 子进程：服务直接跑在桌面进程里。详见[桌面端](/guide/advanced/desktop.html)。

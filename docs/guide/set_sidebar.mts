@@ -7,6 +7,9 @@ const MAPPING_FILE_PATH = path.join(DIR_PATH, "docs/guide", 'mapping.json');
 // 白名单,过滤不是文章的文件和文件夹
 const WHITE_LIST = ['.vitepress', 'node_modules', '.idea', 'assets'];
 
+// 每个栏目侧边栏顶部的聚合页入口
+const ALL_DOCS_ITEM = { text: '全部文档', link: '/guide/all-docs/' };
+
 // 从顶栏下沉到侧边栏的补充内容（每个栏目页的侧边栏底部都会带上）
 const EXTRA_SIDEBAR = [
 	{
@@ -134,8 +137,14 @@ export const set_sidebar = (pathname, ifSort = false, collapsed = false) => {
 	const sidebars = getList(items, dirPath, pathname, ifSort, collapsed, sortOrder);
 	//输出sidebars 转为json数组字符串格式
 	// console.log(JSON.stringify(sidebars, null, 2));
+	// 聚合页自身不再重复显示入口
+	const isAllDocs = pathname === '/guide/all-docs';
+	const allDocsEntry = isAllDocs ? [] : [{
+		...ALL_DOCS_ITEM,
+		text: nameMappings[ALL_DOCS_ITEM.text] || ALL_DOCS_ITEM.text,
+	}];
 	// 追加从顶栏下沉的补充内容（用映射名统一文本语言）
-	return [...sidebars, ...EXTRA_SIDEBAR.map((group) => ({
+	return [...allDocsEntry, ...sidebars, ...EXTRA_SIDEBAR.map((group) => ({
 		...group,
 		text: nameMappings[group.text] || group.text,
 		items: group.items.map((item) => ({

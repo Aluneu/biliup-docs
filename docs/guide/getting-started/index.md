@@ -37,7 +37,7 @@ description: biliup 快速上手：一条命令启动服务，通过 WebUI 添�
 <div>
 <b>安装部署</b>
 <a href="/guide/getting-started/安装部署/windows.html">Windows</a>
-<a href="/guide/advanced/mobile.html">Android / iOS</a>
+<a href="/guide/getting-started/安装部署/mobile.html">Android / iOS</a>
 <a href="/guide/getting-started/安装部署/Linux.html">Linux</a>
 <a href="/guide/getting-started/安装部署/docker.html">Docker</a>
 </div>

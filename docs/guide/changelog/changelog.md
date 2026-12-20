@@ -24,7 +24,7 @@ description: biliup 各版本变更记录，含新功能、修复与需要手动
 
 > 发布时间：2026-12-20
 
-- 💡 **移动端 App（Android / iOS）**：与桌面版同一套 Tauri v2 实现，安装包随 Release 分发（Android 提供 `.apk` / `.aab`，iOS 提供 IPA）。Android 侧带前台服务保活；iOS 为单机版（关闭 `fleet-net`）。详见[移动端 App](/guide/advanced/mobile.html)
+- 💡 **移动端 App（Android / iOS）**：与桌面版同一套 Tauri v2 实现，安装包随 Release 分发（Android 提供 `.apk` / `.aab`，iOS 提供 IPA）。Android 侧带前台服务保活；iOS 为单机版（关闭 `fleet-net`）。详见[移动端 App](/guide/getting-started/安装部署/mobile.html)
 - 💡 **多平台点播（VOD）下载器**：`biliup download` 新增完整点播链路，支持 **12 个站点**——B 站、YouTube、抖音、TikTok、快手、小红书、微博、Twitter/X、AcFun、Twitch、Vimeo 与任意直链。纯 Rust 进程内封装 MP4 / fMP4，**不依赖 FFmpeg**。详见[点播下载](/guide/platforms/vod/)
 - 💡 **`biliup download` 新增 5 个参数**：`-q/--quality`（选清晰度）、`-l/--list-formats`（列格式后退出，别名 `--list-qualities`）、`-p/--page`（多 P 分 P 序号）、`--vod` / `--live`（强制指定链路）。详见 [CLI 参考](/guide/reference/cli.html#download-下载视频-直播)
 - 🔧 CI：新增移动端构建流水线与多平台发版
