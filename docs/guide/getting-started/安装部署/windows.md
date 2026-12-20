@@ -61,7 +61,7 @@ npx @biliup/cli server --auth
 ```
 
 ::: tip npm 包不含渲染字体
-弹幕渲染、画面遮挡与录后合成需要 `render-tools/`（Noto 字体），npm 包只含二进制。只录制 + 投稿不受影响；需要这些功能时，把 Release 压缩包里的 `render-tools/` 放到二进制旁，或配置 `render_fonts_dir`（见[全局设置](/guide/getting-started/配置/global-config.html#字体目录-render-fonts-dir)）。
+弹幕渲染、画面遮挡与录后合成需要 `render-tools/`（Noto 字体），npm 包只含二进制。只录制 + 投稿不受影响；需要这些功能时，把 Release 压缩包里的 `render-tools/` 放到二进制旁，或配置 `render_fonts_dir`（见[全局设置](/guide/config/global-config.html#字体目录-render-fonts-dir)）。
 :::
 
 ### 3. 启动 WebUI
@@ -129,7 +129,7 @@ D:\biliup\biliup.exe server --auth
 3. 运行安装程序，按提示完成安装
 4. 从开始菜单或桌面快捷方式启动；首次启动若装在系统盘，会让你选数据与录像目录
 
-> 详细说明（含数据目录、未签名提示）见[桌面端文档](/guide/getting-started/更多/desktop-app.html)。
+> 详细说明（含数据目录、未签名提示）见[桌面端文档](/guide/advanced/desktop.html)。
 >
 > ⚠️ 另有一个独立的 **biliup-app**，它只做投稿与稿件管理、不负责录制，别装错。
 

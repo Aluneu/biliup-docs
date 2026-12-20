@@ -148,4 +148,4 @@ npm i
 
 - [Python 开发](/guide/开发指南/python.html)
 - [Rust CLI 开发](/guide/开发指南/rust-cli.html)
-- [系统架构](/guide/getting-started/更多/architecture.html)
+- [系统架构](/guide/advanced/architecture.html)

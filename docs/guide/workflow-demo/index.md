@@ -19,7 +19,7 @@ biliup 把直播和本地视频推送到 B 站等平台，同时提供一个 Web
 
 ::: danger 照做前必读（避免「只录制不投稿」或「录像被误删」）
 1. **新建的直播间默认不绑定投稿模板**，因此只会录制、不会自动上传。要让录完自动投稿，必须创建投稿模板（上传器选 `biliup-rs`），再把模板绑定到主播。
-2. **保留本地文件前，先确认「处理流程 → 上传后」阶段里没有 `rm`**：`rm` 步骤会在上传完成后删除本地录像。不确定就先移除它，或改用[保留策略](/guide/getting-started/配置/global-config.html#存储与清理)。
+2. **保留本地文件前，先确认「处理流程 → 上传后」阶段里没有 `rm`**：`rm` 步骤会在上传完成后删除本地录像。不确定就先移除它，或改用[保留策略](/guide/config/global-config.html#存储与清理)。
 :::
 
 ### 步骤 1：启动服务并开启认证
@@ -30,7 +30,7 @@ biliup 把直播和本地视频推送到 B 站等平台，同时提供一个 Web
 ### 步骤 2：登录 B站账号（投稿用）
 
 在 WebUI 中扫码或填入 Cookie 完成 B站账号登录。这是「投稿账号」，与步骤 1 的管理员账号是两套不同身份。
-参考：[B站账号登录](/guide/getting-started/配置/login.html)
+参考：[B站账号登录](/guide/config/login.html)
 
 ### 步骤 3：创建投稿模板
 
@@ -54,7 +54,7 @@ biliup 把直播和本地视频推送到 B 站等平台，同时提供一个 Web
 ## 下一步
 
 - 按本流程跑通首次投稿：[工作原理与快速引导](/guide/workflow-demo/)
-- 了解每个配置项：[全局配置](/guide/getting-started/配置/global-config.html)
-- 按平台微调参数：[平台配置](/guide/getting-started/平台配置/哔哩哔哩.html)
-- 使用命令行而非界面：[命令行参考](/guide/configs/config.html)
-- 遇到问题：[常见问题 Q&A](/guide/getting-started/帮助/faq.html)
+- 了解每个配置项：[全局配置](/guide/config/global-config.html)
+- 按平台微调参数：[平台配置](/guide/platforms/live/哔哩哔哩.html)
+- 使用命令行而非界面：[命令行参考](/guide/reference/cli.html)
+- 遇到问题：[常见问题 Q&A](/guide/faq/faq.html)

@@ -1,5 +1,5 @@
 ---
-description: biliup 各版本变更记录，含新功能、修复与需要手动处理的升级项，最新 v1.3.8。
+description: biliup 各版本变更记录，含新功能、修复与需要手动处理的升级项，最新 v1.4.0。
 ---
 
 # 更新日志
@@ -17,6 +17,64 @@ description: biliup 各版本变更记录，含新功能、修复与需要手动
 | 💡 | 新添加的功能 |
 | 🔧 | 已修复的问题 |
 | ⚠️ | 需要手动操作的更新（配置变更、不兼容修改等）|
+
+---
+
+## v1.4.0
+
+> 发布时间：2026-12-20
+
+- 💡 **移动端 App（Android / iOS）**：与桌面版同一套 Tauri v2 实现，安装包随 Release 分发（Android 提供 `.apk` / `.aab`，iOS 提供 IPA）。Android 侧带前台服务保活；iOS 为单机版（关闭 `fleet-net`）。详见[移动端 App](/guide/advanced/mobile.html)
+- 💡 **多平台点播（VOD）下载器**：`biliup download` 新增完整点播链路，支持 **12 个站点**——B 站、YouTube、抖音、TikTok、快手、小红书、微博、Twitter/X、AcFun、Twitch、Vimeo 与任意直链。纯 Rust 进程内封装 MP4 / fMP4，**不依赖 FFmpeg**。详见[点播下载](/guide/platforms/vod/)
+- 💡 **`biliup download` 新增 5 个参数**：`-q/--quality`（选清晰度）、`-l/--list-formats`（列格式后退出，别名 `--list-qualities`）、`-p/--page`（多 P 分 P 序号）、`--vod` / `--live`（强制指定链路）。详见 [CLI 参考](/guide/reference/cli.html#download-下载视频-直播)
+- 🔧 CI：新增移动端构建流水线与多平台发版
+
+[完整对比 v1.3.9 → v1.4.0](https://github.com/biliup/biliup/compare/v1.3.9...v1.4.0)
+
+---
+
+## v1.3.9
+
+> 发布时间：2026-12-20
+
+本版本以**修复与安全加固**为主，共约 200 项变更。以下按影响面归类。
+
+### ⚠️ 需要留意的行为变更
+
+- ⚠️ **Docker 镜像改为非 root 运行**，并内置无头 Chromium（供工程导出使用）。升级前请确认宿主机挂载目录的属主正确，否则容器可能无法写入录制目录
+- ⚠️ **免密模式不再能从局域网访问**：服务端会拦截非环回地址的 Host / Origin 请求。局域网访问必须显式加 `--auth` 开启认证
+- ⚠️ **非环回首次部署需一次性安装令牌**：首次在非本机地址部署时，管理员注册需要服务端生成的一次性令牌
+- ⚠️ **WebUI 全量视觉重排**：按 Apple HIG 重新统一界面风格，导航外观与部分入口位置有变化
+
+### 🔐 安全加固
+
+- 🔧 阻断拉流重定向导致的 Cookie 外泄
+- 🔧 阻断直播间地址、封面与元数据的内网 SSRF 探测
+- 🔧 阻断外部流解析器的 URL 参数注入，强制协议校验
+- 🔧 转义 AI 审阅器提示词中的动态字段，阻断 XML 标签逃逸注入
+- 🔧 限制 QUIC 控制面未认证握手的并发与首帧内存预分配，防止 OOM
+- 🔧 H2 配置同步改为显式安全白名单，收紧账本文件权限
+- 🔧 按客户端 IP 隔离登录限流，移除 GET 登出接口
+- 🔧 桌面端内嵌服务启用本地会话令牌鉴权与 CSP
+
+### ⚙️ 稳定性与性能
+
+- 🔧 SQLite 启用 **WAL** 模式并扩容连接池，解耦监控 Actor 的阻塞查询
+- 🔧 修复 HTTP-FLV 32 位时间戳回绕导致的录制锁死
+- 🔧 修复 MPEG-TS 33 位时间戳回绕与中途重同步、fMP4 `trun` 越界
+- 🔧 修复虎牙 Tars 解码器越界回绕、EOF 死循环与无限递归
+- 🔧 修复抖音 Protobuf / X-Bogus 边界丢包，补齐协议心跳与预检超时
+- 🔧 修复编辑器的 WebGL2 / WebGPU 设备丢失黑屏与显存泄漏
+- 🔧 修复流式 UPOS 分片偏移错位，消除多处未受控 panic
+
+### 🧩 功能与体验
+
+- 🔧 打通 YouTube 频道直播弹幕解析契约，修复回放弹幕拉取与现代 URL 支持
+- 🔧 上传补齐 16 条线路解析、Hi-Res 无损开关
+- 🔧 打码导出支持边界帧精度，修复隐私遮挡绕过的边界情况
+- 🔧 编辑器大幅优化：时间轴视口虚拟化、字幕卡记忆化、长录像性能改善
+
+[完整对比 v1.3.8 → v1.3.9](https://github.com/biliup/biliup/compare/v1.3.8...v1.3.9)
 
 ---
 
@@ -104,7 +162,7 @@ description: biliup 各版本变更记录，含新功能、修复与需要手动
 
 > 发布时间：2026-10-20
 
-- 💡 **内置上传结果 Webhook**：`postprocessor` 里可以写 `{"webhook": "https://…"}`。上传结束后、**任何文件后处理之前**回调一次（即使它排在 `rm` 后面也先执行），请求体是 `{"stream_info": {...}, "caught_error": ""}`，必须返回纯文本 `success` 才继续；返回非 2xx、其它内容或超时都算失败，**录像保留**并中止后处理。上传失败时也会回调一次，`caught_error` 带上错误原因（回调失败不会覆盖原始错误）。详见[开发者选项](/guide/getting-started/配置/developer-options.html#上传结果回调-webhook)
+- 💡 **内置上传结果 Webhook**：`postprocessor` 里可以写 `{"webhook": "https://…"}`。上传结束后、**任何文件后处理之前**回调一次（即使它排在 `rm` 后面也先执行），请求体是 `{"stream_info": {...}, "caught_error": ""}`，必须返回纯文本 `success` 才继续；返回非 2xx、其它内容或超时都算失败，**录像保留**并中止后处理。上传失败时也会回调一次，`caught_error` 带上错误原因（回调失败不会覆盖原始错误）。详见[开发者选项](/guide/config/developer-options.html#上传结果回调-webhook)
 - 💡 **处理流程编辑器**：支持添加与校验 webhook 步骤，画布缩放与触摸交互改进
 - 🔧 **`append` 保留已有分 P 的 cid**：编辑稿件时不再被当作新增分 P
 - 🔧 **B 站弹幕**：修复弹幕认证 UID 与 Cookie 不一致导致的连接失败
@@ -137,7 +195,7 @@ description: biliup 各版本变更记录，含新功能、修复与需要手动
 - 💡 **弹幕转换内置为纯 Rust**：不再需要外部 [DanmakuFactory](https://github.com/hihkm/DanmakuFactory) 可执行文件（`danmaku_factory_path` 仅作兼容保留、不再生效），转换在本进程内完成；字体随 CLI 发布包 / 桌面安装包 / Docker 镜像分发，可用 `render_fonts_dir` 指向自定义目录
 - 💡 **WebUI 新增页面**：新增「合成任务」`/renders` 与「上传队列」`/upload-queue`；回看工作台支持会话合并，上传队列 / 活动记录持久化
 - 💡 **WebUI 页面结构重构**：Fleet 配置（`/nodes/config`）与 Fleet 模板（`/nodes/template`）从弹窗改为独立页面；节点覆写与本机密钥改为父页抽屉（`/dashboard?secrets=1`，旧路径 `/dashboard/secrets` 自动转发）；弹窗 / 抽屉统一走共享外壳 [#1796](https://github.com/biliup/biliup/pull/1796) [#1797](https://github.com/biliup/biliup/pull/1797) [#1798](https://github.com/biliup/biliup/pull/1798) [#1799](https://github.com/biliup/biliup/pull/1799) [#1800](https://github.com/biliup/biliup/pull/1800)
-- 💡 **REST API 扩充**：新增合成任务、遮挡截帧、会话合并、上传队列、文件浏览、活动事件与斗鱼 Cookie 校验等路由，详见 [REST API](/guide/api/rest-api.html)
+- 💡 **REST API 扩充**：新增合成任务、遮挡截帧、会话合并、上传队列、文件浏览、活动事件与斗鱼 Cookie 校验等路由，详见 [REST API](/guide/reference/rest-api.html)
 - ⚠️ **未完成的录像一律保留、不删除**：断流、出错、暂停或删除房间、退出程序时，已写下的 FLV / TS 照常作为分段保存并上传；ffmpeg 录 MP4 被中止（未写完 moov）时不进入上传流程，但 `.mp4.part` 会留在录像目录供手动修复或删除
 - 🔧 **FLV / 斗鱼录制**：非单调 DTS 改为按音频、视频轨道分别修复（不再因音视频交错把时间轴越拉越长）；斗鱼 CDN 切换（`Non-monotonous DTS ... previous: 4877, current: 0`）不再中断录制，切换瞬间的空 tag、残缺 tag 与重发的 FLV 文件头会被跳过 [#1802](https://github.com/biliup/biliup/pull/1802)
 - 🔧 **HLS**：fMP4（含 `#EXT-X-MAP` 初始化分片）改存 `.mp4` 并写入 init segment，可直接播放；媒体序号跳号时自动切段；加密清单（`#EXT-X-KEY`）直接报错；未收满的分片整片丢弃

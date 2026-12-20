@@ -78,7 +78,7 @@ biliup server --port 8080 --auth
 
 启动后在浏览器访问 `http://127.0.0.1:19159`，管理员用户名为 `biliup`，首次访问时在注册页自行设置密码（开启 `--auth` 后密码不再由终端生成）。
 
-要从其他设备访问，需要 `biliup server --bind 0.0.0.0 --auth`（详见[命令行参考](/guide/configs/config.html)）。
+要从其他设备访问，需要 `biliup server --bind 0.0.0.0 --auth`（详见[命令行参考](/guide/reference/cli.html)）。
 
 ### 5. 后台运行
 
@@ -118,7 +118,7 @@ npm uninstall -g @biliup/cli
 未列出的平台请改用下方预编译二进制或 Docker。
 
 ::: tip npm 包不含渲染字体
-弹幕渲染、画面遮挡与录后合成需要 `render-tools/`（Noto 字体）。npm 包只含二进制，**只录制 + 投稿不受影响**；需要这些功能时，把 Release 压缩包里的 `render-tools/` 放到二进制旁，或按[全局设置 · 字体目录](/guide/getting-started/配置/global-config.html#字体目录-render-fonts-dir)配置 `render_fonts_dir`。
+弹幕渲染、画面遮挡与录后合成需要 `render-tools/`（Noto 字体）。npm 包只含二进制，**只录制 + 投稿不受影响**；需要这些功能时，把 Release 压缩包里的 `render-tools/` 放到二进制旁，或按[全局设置 · 字体目录](/guide/config/global-config.html#字体目录-render-fonts-dir)配置 `render_fonts_dir`。
 :::
 
 ---

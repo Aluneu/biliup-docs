@@ -1,4 +1,4 @@
-﻿import mdItCustomAttrs from "markdown-it-custom-attrs";
+import mdItCustomAttrs from "markdown-it-custom-attrs";
 import { defineConfig } from "vitepress";
 import { set_sidebar } from "../guide/set_sidebar.mts";
 
@@ -7,6 +7,8 @@ export default defineConfig({
   title: "biliup",
   titleTemplate: ":title · biliup 文档",
   lang: "zh-CN",
+  // appearance 默认跟随系统
+  // appearance 默认跟随系统，用户可手动切换
   description: "高性能直播录制与视频投稿工具 - CLI + WebUI 交互",
   sitemap: { hostname: "https://doc.biliup.rs" },
   head: [
@@ -43,9 +45,9 @@ export default defineConfig({
     languageAlias: { caddyfile: "nginx" },
     config: (md) => md.use(mdItCustomAttrs, "image", { "data-fancybox": "gallery" }),
   },
-  lastUpdated: true,
+  lastUpdated: false,
   themeConfig: {
-    logo: "/icon.png",
+    logo: undefined as string | undefined,
     search: { provider: "local" },
     outline: { level: [2, 4], label: '当前页大纲' },
     editLink: {
@@ -58,29 +60,24 @@ export default defineConfig({
       copyright: "Copyright © biliup"
     },
     nav: [
-      { text: "指引", link: "/guide/getting-started/上手/", activeMatch: "/guide/getting-started/" },
-      { text: "工作原理", link: "/guide/workflow-demo/", activeMatch: "/guide/workflow-demo/" },
-      { text: "教程", link: "/guide/tutorials/recording-and-masking", activeMatch: "/guide/tutorials/" },
+      { text: "入门", link: "/guide/getting-started/", activeMatch: "/guide/getting-started/" },
+      { text: "平台支持", link: "/guide/platforms/", activeMatch: "/guide/platforms/" },
+      { text: "配置", link: "/guide/config/global-config", activeMatch: "/guide/config/" },
+      { text: "进阶", link: "/guide/advanced/fleet", activeMatch: "/guide/advanced/" },
       { text: "WebUI", link: "/guide/webui/usage", activeMatch: "/guide/webui/" },
-      { text: "API", link: "/guide/api/rest-api", activeMatch: "/guide/api/" },
-      { text: "命令行", link: "/guide/configs/config", activeMatch: "/guide/configs/" },
-      { text: "Skill", link: "/guide/skill/", activeMatch: "/guide/skill/" },
-      { text: "开发", link: "/guide/开发指南/", activeMatch: "/guide/开发指南/" },
-      { text: "更新日志", link: "/guide/changelog/changelog", activeMatch: "/guide/changelog/" },
-      {
-        text: "相关链接",
-        items: [
-          { text: "GitHub 仓库", link: "https://github.com/biliup/biliup" },
-          { text: "论坛 BBS", link: "https://bbs.biliup.rs" },
-          { text: "biliup 社区", link: "https://biliup.me" }
-        ]
-      },
+      { text: "参考手册", link: "/guide/reference/cli", activeMatch: "/guide/reference/" },
+      { text: "教程", link: "/guide/tutorials/recording-and-masking", activeMatch: "/guide/tutorials/" },
       { text: "🍵 赞助", link: "/sponsor/index" },
     ],
     sidebar: {
-      "/guide/getting-started/": set_sidebar('/guide/getting-started', false, false),      "/guide/docs/": set_sidebar('/guide/docs', false, false),
-      "/guide/configs/": set_sidebar('/guide/configs', false, false),      "/guide/webui/": set_sidebar('/guide/webui', false, false),
-      "/guide/api/": set_sidebar('/guide/api', false, false),
+      "/guide/getting-started/": set_sidebar('/guide/getting-started', false, false),
+      "/guide/platforms/": set_sidebar('/guide/platforms', false, false),
+      "/guide/config/": set_sidebar('/guide/config', false, false),
+      "/guide/advanced/": set_sidebar('/guide/advanced', false, false),
+      "/guide/faq/": set_sidebar('/guide/faq', false, false),
+      "/guide/reference/": set_sidebar('/guide/reference', false, false),
+      "/guide/docs/": set_sidebar('/guide/docs', false, false),
+      "/guide/webui/": set_sidebar('/guide/webui', false, false),
       "/guide/changelog/": set_sidebar('/guide/changelog', false, false),
       "/guide/skill/": set_sidebar('/guide/skill', false, false),
       "/guide/workflow-demo/": set_sidebar('/guide/workflow-demo', false, false),

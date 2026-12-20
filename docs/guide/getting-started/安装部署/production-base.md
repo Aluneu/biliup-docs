@@ -8,7 +8,7 @@ description: NAS、VPS 与服务器长期运行的部署基线，含目录、权
 
 ::: warning 适用范围与前提
 - 本文是**部署基线建议**，不是法律或安全承诺；涉及镜像 digest、SBOM、签名等供应链细节以官方 Release 与镜像仓库为准。
-- 公网暴露前，请先阅读[安全与运维手册](/guide/getting-started/帮助/security-ops.html)。
+- 公网暴露前，请先阅读[安全与运维手册](/guide/faq/security-ops.html)。
 - 升级前务必备份数据（见下文）。
 :::
 

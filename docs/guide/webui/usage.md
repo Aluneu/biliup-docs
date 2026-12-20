@@ -154,7 +154,7 @@ v1.3.3 起主播列表支持**分页、搜索与平台筛选**（`GET /v1/stream
 ::: danger 默认行为风险（务必先读）
 **默认上传器是 `Noop`（只录制、不上传）**，且**新建主播默认带 `rm` 后处理**：即使没有配置上传、或使用了 `Noop`，下播后本地录像也可能被删除。
 
-要让录完自动投稿并保留本地文件，请：① 创建投稿模板并选择 `biliup-rs` 等非 `Noop` 上传器；② 将模板绑定到主播；③ 在确认要保留本地文件前，先移除默认 `rm`，或改用[保留策略](/guide/getting-started/配置/global-config.html#存储与清理)让文件多留一段时间。
+要让录完自动投稿并保留本地文件，请：① 创建投稿模板并选择 `biliup-rs` 等非 `Noop` 上传器；② 将模板绑定到主播；③ 在确认要保留本地文件前，先移除默认 `rm`，或改用[保留策略](/guide/config/global-config.html#存储与清理)让文件多留一段时间。
 :::
 
 ### 录制时间范围与排除关键词
@@ -196,7 +196,7 @@ v1.3.3 起主播列表支持**分页、搜索与平台筛选**（`GET /v1/stream
 
 ### 处理流程（v1.3.0 新增）
 
-编辑主播 →「处理流程」可以用图形化编辑器编排四个阶段（录制前 / 分段后 / 下载完成 / 上传后），步骤可拖动排序；分段后阶段可加 `render` 步骤，一次完成遮挡与弹幕压制（需要同时开启弹幕录制）。详见[开发者选项](/guide/getting-started/配置/developer-options.html)。
+编辑主播 →「处理流程」可以用图形化编辑器编排四个阶段（录制前 / 分段后 / 下载完成 / 上传后），步骤可拖动排序；分段后阶段可加 `render` 步骤，一次完成遮挡与弹幕压制（需要同时开启弹幕录制）。详见[开发者选项](/guide/config/developer-options.html)。
 
 ---
 
@@ -207,7 +207,7 @@ v1.3.3 起主播列表支持**分页、搜索与平台筛选**（`GET /v1/stream
 录制内容的统一入口，取代旧版的「直播场次」Tab 与"直播历史"页。每场直播一行，点开可以看到该场次的**录制分段**（文件列表）与详情。
 
 - **轻量回看**（v1.3.7）：不必进剪辑台，直接在这一页回看某一场录像；
-- **单场分享**（v1.3.7）：`POST /v1/sessions/{id}/share` 生成**只读游客链接**，7 天有效，详见[REST API](/guide/api/rest-api.html#录制会话-切片工作台)；
+- **单场分享**（v1.3.7）：`POST /v1/sessions/{id}/share` 生成**只读游客链接**，7 天有效，详见[REST API](/guide/reference/rest-api.html#录制会话-切片工作台)；
 - **弹幕 XML 预览**（v1.3.6）：B 站弹幕 XML 可直接在浏览器里打开预览，不必先转 ASS；
 - 还可以按主播筛选（`/sessions?streamer=<id>`），或从主播卡片直接跳到该房间的场次列表。
 
@@ -305,7 +305,7 @@ v1.3.5 起「剪辑台」就是**剪辑编辑器本身**，原来的三个 Tab �
 
 单个直播间的实时预览页，与「回放」页共用 `/replay`，靠查询串区分：带 `streamer` 是看直播，带 `session` 是看录像。从主播卡片或「监控大屏」点开即可，不需要手写地址。
 
-预览复用**正在录制的那一路流**，不会额外拉取 CDN。取流方式与连接回收由[全局设置里的预览相关字段](/guide/getting-started/配置/global-config.html#直播预览)控制；关闭标签页时连接会立即释放（漏发时由 `sendBeacon` 兜底）。
+预览复用**正在录制的那一路流**，不会额外拉取 CDN。取流方式与连接回收由[全局设置里的预览相关字段](/guide/config/global-config.html#直播预览)控制；关闭标签页时连接会立即释放（漏发时由 `sendBeacon` 兜底）。
 
 ---
 
@@ -386,7 +386,7 @@ biliup 支持添加多个 B站账号：
 
 绑定后，该主播录制完成并启用自动上传时，会使用对应模板的参数进行投稿。
 
-> 除了在界面上创建合集，也可以用 [`biliup season` 命令](/guide/configs/config.html#season-管理合集)管理已有合集的稿件与顺序。
+> 除了在界面上创建合集，也可以用 [`biliup season` 命令](/guide/reference/cli.html#season-管理合集)管理已有合集的稿件与顺序。
 
 #### 模板的编辑与删除限制（v1.3.0）
 
@@ -423,7 +423,7 @@ biliup 支持添加多个 B站账号：
 
 ### 全局设置
 
-影响所有主播的默认行为，详见[全局设置文档](/guide/getting-started/配置/global-config.html)。
+影响所有主播的默认行为，详见[全局设置文档](/guide/config/global-config.html)。
 
 关键参数速查（默认值以当前版本为准）：
 
@@ -440,7 +440,7 @@ biliup 支持添加多个 B站账号：
 
 ### 各平台设置
 
-针对特定平台的配置，详见[各平台设置文档](/guide/getting-started/配置/live-config.html)。
+针对特定平台的配置，详见[各平台设置文档](/guide/config/live-config.html)。
 
 常见需要单独配置的平台：
 
@@ -451,7 +451,7 @@ biliup 支持添加多个 B站账号：
 
 ### 开发者选项
 
-面向进阶用户，详见[开发者选项文档](/guide/getting-started/配置/developer-options.html)。
+面向进阶用户，详见[开发者选项文档](/guide/config/developer-options.html)。
 
 主要功能：
 
@@ -459,7 +459,7 @@ biliup 支持添加多个 B站账号：
 - **分段处理器** — 配置 `remux:mp4`、`render`（遮挡 + 弹幕）或自定义脚本
 - **日志级别** — `loggers_level`（RUST_LOG 格式），WebUI 保存后即时生效
 
-> 上传结果回调已内置：`postprocessor` 里写 `{"webhook": "https://…"}` 即可，必须在任何文件后处理之前返回纯文本 `success`。详见[开发者选项](/guide/getting-started/配置/developer-options.html#上传结果回调-webhook)。
+> 上传结果回调已内置：`postprocessor` 里写 `{"webhook": "https://…"}` 即可，必须在任何文件后处理之前返回纯文本 `success`。详见[开发者选项](/guide/config/developer-options.html#上传结果回调-webhook)。
 
 ---
 
@@ -530,9 +530,9 @@ v1.3.1 起任务状态集中到这里，单机与多机共用同一个页面：
 | Fleet 配置 | `/nodes/config` | 集群全局配置与下发历史 |
 | Fleet 模板 | `/nodes/template` | 房间模板与分配规则 |
 
-节点本机侧的加入 / 退出用 [`biliup node` 命令](/guide/configs/config.html#node-fleet-节点管理)完成。完整流程（票据、标签、配置下发、告警、备份）见[多机录制 Fleet](/guide/getting-started/进阶运行/fleet.html)。
+节点本机侧的加入 / 退出用 [`biliup node` 命令](/guide/reference/cli.html#node-fleet-节点管理)完成。完整流程（票据、标签、配置下发、告警、备份）见[多机录制 Fleet](/guide/advanced/fleet.html)。
 
-> API 见 [REST API - Fleet 主备接口](/guide/api/rest-api.html#fleet-主备接口)。
+> API 见 [REST API - Fleet 主备接口](/guide/reference/rest-api.html#fleet-主备接口)。
 
 ---
 
@@ -548,7 +548,7 @@ v1.3.1 起任务状态集中到这里，单机与多机共用同一个页面：
 | 操作员 | 可进行日常操作，权限受限 |
 | 只读观察者 | 只能查看 |
 
-> 首个账号的用户名默认预填 `biliup`（创建后不能改名）。忘记密码时可用 [`biliup user reset-password`](/guide/configs/config.html#user-管理-web-登录用户) 重置，不需要动数据库。
+> 首个账号的用户名默认预填 `biliup`（创建后不能改名）。忘记密码时可用 [`biliup user reset-password`](/guide/reference/cli.html#user-管理-web-登录用户) 重置，不需要动数据库。
 
 ---
 
@@ -592,7 +592,7 @@ biliup user reset-password <用户名>
 
 ## 下一步
 
-- 了解[全局配置参数](/guide/getting-started/配置/global-config.html)
-- 了解[各平台特殊配置](/guide/getting-started/配置/live-config.html)
-- 了解[命令行参考](/guide/configs/config.html)
-- 遇到问题时查看[常见问题 Q&A](/guide/getting-started/帮助/faq.html)
+- 了解[全局配置参数](/guide/config/global-config.html)
+- 了解[各平台特殊配置](/guide/config/live-config.html)
+- 了解[命令行参考](/guide/reference/cli.html)
+- 遇到问题时查看[常见问题 Q&A](/guide/faq/faq.html)

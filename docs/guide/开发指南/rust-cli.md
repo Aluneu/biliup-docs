@@ -271,5 +271,5 @@ taskkill /PID <PID> /F
 
 - [前端开发（Next.js）](/guide/开发指南/frontend.html)
 - [Python 开发](/guide/开发指南/python.html)
-- [系统架构](/guide/getting-started/更多/architecture.html)
-- [REST API 文档](/guide/api/rest-api.html)
+- [系统架构](/guide/advanced/architecture.html)
+- [REST API 文档](/guide/reference/rest-api.html)

@@ -115,7 +115,7 @@ biliup --version
 - Skill 本身不存储 B站账号信息，登录状态保存在 `cookies.json` 中
 - 上传前请确保已通过 `biliup login` 或 WebUI 完成登录
 - 使用 `server --auth` 启动服务会开启登录认证，首次访问 WebUI 时需注册管理员账号并设置密码，建议使用强密码避免未授权访问。
-- 详细 CLI 参数请参阅 [命令行参考](/guide/configs/config.html)
+- 详细 CLI 参数请参阅 [命令行参考](/guide/reference/cli.html)
 
 ---
 

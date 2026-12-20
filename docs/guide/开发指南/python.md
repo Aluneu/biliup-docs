@@ -104,7 +104,7 @@ stream_gears.upload(
 )
 ```
 
-其余参数（`source`、`cover`、`dynamic`、`dtime`、`line`、`extra_fields` 等）与 CLI 投稿参数一一对应，见[命令行参考](/guide/configs/config.html)。
+其余参数（`source`、`cover`、`dynamic`、`dtime`、`line`、`extra_fields` 等）与 CLI 投稿参数一一对应，见[命令行参考](/guide/reference/cli.html)。
 
 ### 下载直播流
 
@@ -203,4 +203,4 @@ maturin develop -m crates/stream-gears/Cargo.toml
 
 - [前端开发（Next.js）](/guide/开发指南/frontend.html)
 - [Rust CLI 开发](/guide/开发指南/rust-cli.html)
-- [钩子系统（Hooks）](/guide/getting-started/配置/developer-options.html)
+- [钩子系统（Hooks）](/guide/config/developer-options.html)

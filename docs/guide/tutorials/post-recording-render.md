@@ -99,5 +99,5 @@ description: 录后合成，在回看工作台加遮挡、图片与弹幕，一�
 ## 相关阅读
 
 - [录制分段、画面遮挡与本地合并](/guide/tutorials/recording-and-masking.html)
-- [全局设置 · 字体目录](/guide/getting-started/配置/global-config.html)
-- [开发者选项 · 钩子](/guide/getting-started/配置/developer-options.html)
+- [全局设置 · 字体目录](/guide/config/global-config.html)
+- [开发者选项 · 钩子](/guide/config/developer-options.html)

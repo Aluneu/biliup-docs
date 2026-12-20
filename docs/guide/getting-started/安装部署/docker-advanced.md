@@ -371,5 +371,5 @@ environment:
 ## 下一步
 
 - 了解[WebUI 完整使用指南](/guide/webui/usage.html)
-- 了解[全局配置参数](/guide/getting-started/配置/global-config.html)
-- 遇到问题时查看[常见问题 Q&A](/guide/getting-started/帮助/faq.html)
+- 了解[全局配置参数](/guide/config/global-config.html)
+- 遇到问题时查看[常见问题 Q&A](/guide/faq/faq.html)

@@ -64,7 +64,7 @@ npx @biliup/cli server --auth
 ```
 
 ::: tip npm 包不含渲染字体
-弹幕渲染、画面遮挡与录后合成需要 `render-tools/`（Noto 字体），npm 包只含二进制。只录制 + 投稿不受影响；需要这些功能时，把 Release 压缩包里的 `render-tools/` 放到二进制旁，或配置 `render_fonts_dir`（见[全局设置](/guide/getting-started/配置/global-config.html#字体目录-render-fonts-dir)）。
+弹幕渲染、画面遮挡与录后合成需要 `render-tools/`（Noto 字体），npm 包只含二进制。只录制 + 投稿不受影响；需要这些功能时，把 Release 压缩包里的 `render-tools/` 放到二进制旁，或配置 `render_fonts_dir`（见[全局设置](/guide/config/global-config.html#字体目录-render-fonts-dir)）。
 :::
 
 ### 4. 验证安装
@@ -225,5 +225,5 @@ biliup 本体已包含下载器，多数场景**开箱即用**，以下依赖按
 ## 下一步
 
 - 运行你的第一个录制任务：参见[工作原理与快速引导](/guide/workflow-demo/)
-- 调整各平台参数：参见[全局设置](../配置/global-config.html)
-- 登录 B 站账号：参见[登录方式](../配置/login.html)
+- 调整各平台参数：参见[全局设置](/guide/config/global-config.html)
+- 登录 B 站账号：参见[登录方式](/guide/config/login.html)

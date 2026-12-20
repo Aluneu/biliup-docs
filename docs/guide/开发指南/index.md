@@ -15,7 +15,7 @@ biliup 采用混合架构，你可以只搭建需要开发的那一层：
 | 开发目标 | 需要搭建的环境 | 参考章节 |
 |---|---|---|
 | 修改 WebUI 前端页面 | Node.js ≥ 20.9 | [前端开发](/guide/开发指南/frontend.html) |
-| 修改钩子脚本（遮挡 / 转码 / 通知） | Shell 或任意脚本语言 | [开发者选项](/guide/getting-started/配置/developer-options.html) |
+| 修改钩子脚本（遮挡 / 转码 / 通知） | Shell 或任意脚本语言 | [开发者选项](/guide/config/developer-options.html) |
 | 修改 Python 绑定（stream-gears） | Rust + maturin | [Python 开发](/guide/开发指南/python.html) |
 | 修改核心下载 / 上传逻辑 | Rust (cargo) | [Rust CLI 开发](/guide/开发指南/rust-cli.html) |
 | 修改 CLI / Web API | Rust (cargo) | [Rust CLI 开发](/guide/开发指南/rust-cli.html) |

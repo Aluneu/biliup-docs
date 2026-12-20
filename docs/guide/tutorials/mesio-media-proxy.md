@@ -21,7 +21,7 @@ v1.3.8 起，Mesio 的媒体请求可以单独走一条 HTTP(S) 代理，**按�
 
 **房间级**：进入「直播间」，对目标房间打开「**更多操作 → 配置覆写 → 下载设置**」，找到 **Mesio 媒体代理**。
 
-**全局级**：打开「空间配置」，在 Mesio 相关设置里填同一个字段（`mesio_media_proxy`），房间没覆写时继承它。字段说明见[全局设置](/guide/getting-started/配置/global-config.html#mesio-媒体代理-mesio-media-proxy)。
+**全局级**：打开「空间配置」，在 Mesio 相关设置里填同一个字段（`mesio_media_proxy`），房间没覆写时继承它。字段说明见[全局设置](/guide/config/global-config.html#mesio-媒体代理-mesio-media-proxy)。
 
 ## 三种选择
 
@@ -76,6 +76,6 @@ v1.3.8 起，Mesio 的媒体请求可以单独走一条 HTTP(S) 代理，**按�
 
 ## 相关链接
 
-- [全局设置：Mesio 媒体代理](/guide/getting-started/配置/global-config.html#mesio-媒体代理-mesio-media-proxy)
-- [下载器的选择](/guide/getting-started/配置/global-config.html#下载器)
-- [各平台设置](/guide/getting-started/配置/live-config.html)
+- [全局设置：Mesio 媒体代理](/guide/config/global-config.html#mesio-媒体代理-mesio-media-proxy)
+- [下载器的选择](/guide/config/global-config.html#下载器)
+- [各平台设置](/guide/config/live-config.html)

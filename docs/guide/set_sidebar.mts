@@ -7,6 +7,32 @@ const MAPPING_FILE_PATH = path.join(DIR_PATH, "docs/guide", 'mapping.json');
 // 白名单,过滤不是文章的文件和文件夹
 const WHITE_LIST = ['.vitepress', 'node_modules', '.idea', 'assets'];
 
+// 从顶栏下沉到侧边栏的补充内容（每个栏目页的侧边栏底部都会带上）
+const EXTRA_SIDEBAR = [
+	{
+		text: '更多',
+		collapsible: true,
+		collapsed: true,
+		items: [
+			{ text: '工作原理', link: '/guide/workflow-demo/' },
+			{ text: 'Skill 集成', link: '/guide/skill/' },
+			{ text: '开发指南', link: '/guide/开发指南/' },
+			{ text: '更新日志', link: '/guide/changelog/changelog' },
+			{ text: '帮助与 FAQ', link: '/guide/faq/faq' },
+		],
+	},
+	{
+		text: '相关链接',
+		collapsible: true,
+		collapsed: true,
+		items: [
+			{ text: 'GitHub 仓库', link: 'https://github.com/biliup/biliup' },
+			{ text: '论坛 BBS', link: 'https://bbs.biliup.rs' },
+			{ text: 'biliup 社区', link: 'https://biliup.me' },
+		],
+	},
+];
+
 // 读取映射文件
 let nameMappings = {};
 
@@ -108,7 +134,15 @@ export const set_sidebar = (pathname, ifSort = false, collapsed = false) => {
 	const sidebars = getList(items, dirPath, pathname, ifSort, collapsed, sortOrder);
 	//输出sidebars 转为json数组字符串格式
 	// console.log(JSON.stringify(sidebars, null, 2));
-	return sidebars;
+	// 追加从顶栏下沉的补充内容（用映射名统一文本语言）
+	return [...sidebars, ...EXTRA_SIDEBAR.map((group) => ({
+		...group,
+		text: nameMappings[group.text] || group.text,
+		items: group.items.map((item) => ({
+			...item,
+			text: nameMappings[item.text] || item.text,
+		})),
+	}))];
 };
 
 /*

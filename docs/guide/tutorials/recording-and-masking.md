@@ -85,7 +85,7 @@ description: 录制分段、画面遮挡与本地合并三个易混概念的区�
 - HLS fMP4 只保留收满的整片分片；
 - ffmpeg 录 MP4 中止时不进上传，但留下 `.mp4.part`。
 
-详见[全局设置 · 未完成的录像](/guide/getting-started/配置/global-config.html)。
+详见[全局设置 · 未完成的录像](/guide/config/global-config.html)。
 
 ---
 
@@ -130,5 +130,5 @@ ffmpeg -hide_banner -n -f concat -safe 0 -i list.txt \
 ## 相关阅读
 
 - [录后合成：遮挡、图片与弹幕一次导出](/guide/tutorials/post-recording-render.html)
-- [全局设置](/guide/getting-started/配置/global-config.html)
-- [开发者选项 · 钩子](/guide/getting-started/配置/developer-options.html)
+- [全局设置](/guide/config/global-config.html)
+- [开发者选项 · 钩子](/guide/config/developer-options.html)
