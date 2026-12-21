@@ -80,7 +80,7 @@
             </div>
 
             <div class="bp-term-body">
-              <div class="bp-line bp-command"><span class="bp-p">›</span> <span class="bp-k">biliup</span> server --auth</div>
+              <div class="bp-line bp-command"><span class="bp-p">›</span><span><span class="bp-k">biliup</span> server --auth</span></div>
               <div class="bp-line bp-dim bp-loaded">已加载 <span class="bp-hl">9</span> 个录制任务</div>
               <div class="bp-line"><span class="bp-state bp-state-live"></span><span class="bp-platform">虎牙</span><span class="bp-streamer">某主播</span><span class="bp-log-state">开播中</span></div>
               <div class="bp-line"><span class="bp-state bp-state-recording"></span><span class="bp-platform">B站</span><span class="bp-streamer">某主播</span><span class="bp-log-state bp-recording">录制中 02:14:08</span></div>
