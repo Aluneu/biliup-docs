@@ -1,5 +1,5 @@
 ---
-description: 用 biliup 下载 YouTube 视频与直播回放，画质选择与 Cookie 透传。
+description: 用 biliup 下载 YouTube 视频与直播回放：列出格式、画质选择、仅音频、封面、字幕参数以及 Cookie 透传方式。
 ---
 
 # YouTube 下载

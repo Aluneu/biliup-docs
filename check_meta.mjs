@@ -60,7 +60,7 @@ for (const file of files) {
   const text = fs.readFileSync(file, "utf8");
   const links = [];
   for (const m of text.matchAll(/\]\(\s*([^)\s]+)(?:\s+"[^"]*")?\s*\)/g)) links.push(m[1]);
-  for (const m of text.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)) links.push(m[1]);
+  for (const m of text.matchAll(/(?<![:@\w-])\b(?:href|src)=["']([^"']+)["']/g)) links.push(m[1]);
 
   for (const link of links) {
     if (/^(https?:|mailto:|tel:|#|data:)/i.test(link)) continue;
@@ -107,7 +107,9 @@ for (const p of guidePages) {
   }
 }
 for (const key of Object.keys(mapping)) {
-  const ok = key.includes("/") ? relPaths.has(key) : basenames.has(key) || dirNames.has(key);
+  const ok = key.includes("/")
+    ? relPaths.has(key) || fs.existsSync(path.join(DOCS, "guide", key))
+    : basenames.has(key) || dirNames.has(key);
   if (!ok) problems.push(`[mapping 失效键] "${key}" => "${mapping[key]}"（找不到对应文件或目录）`);
 }
 

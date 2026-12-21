@@ -1,5 +1,5 @@
 ---
-description: 用 biliup 下载 Twitch 直播回放（VOD）与剪辑（clips）。
+description: 用 biliup 下载 Twitch 直播回放（VOD）与剪辑（clips）：基本用法、清晰度选择、登录信息与 URL 支持形式。
 ---
 
 # Twitch VOD 下载

@@ -1,5 +1,5 @@
 ---
-description: 什么时候需要装 FFmpeg、各平台的安装方法，以及默认下载器 mesio 为何不需要它。
+description: biliup 何时需要安装 FFmpeg：Windows、macOS、Linux 各系统的安装方法，以及默认下载器 mesio 为什么不需要它。
 ---
 
 # FFmpeg 安装

@@ -1,5 +1,5 @@
 ---
-description: Next.js 16 App Router 前端结构、开发命令，以及新增页面与路由的约定。
+description: biliup Next.js 16 App Router 前端开发指南：技术栈、环境搭建与开发命令，以及新增页面、路由与组件的编写约定。
 ---
 
 # 前端开发（Next.js）

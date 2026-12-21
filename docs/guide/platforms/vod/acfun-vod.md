@@ -1,5 +1,5 @@
 ---
-description: 用 biliup 下载 AcFun 视频。
+description: 用 biliup 下载 AcFun 视频：基本下载命令、列出可用格式、指定清晰度，以及支持的 URL 形式说明。
 ---
 
 # AcFun 下载

@@ -1,5 +1,5 @@
 ---
-description: biliup 在安全、账号、网络、备份与运维上的已知事实与边界。
+description: biliup 安全与运维手册：身份与账号模型、认证与访问控制、日志 WebSocket 认证边界、网络暴露与 TLS、凭据脱敏、备份与升级。
 ---
 
 # 安全与运维手册

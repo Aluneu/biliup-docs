@@ -1,5 +1,5 @@
 ---
-description: 用 biliup 下载任意 http(s) 视频直链，以及其他站点的兜底方案。
+description: 用 biliup 下载任意 http(s) 视频直链，以及不在内置平台列表中的站点通过通用适配器或先取直链再下载的兜底方案。
 ---
 
 # 直链与其他站点

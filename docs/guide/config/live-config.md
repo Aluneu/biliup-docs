@@ -1,5 +1,5 @@
 ---
-description: 各直播平台独立配置索引，指出哪些平台需要特殊设置以及怎么配。
+description: biliup 各直播平台独立配置索引：抖音、TwitCasting、Bigo 等平台需要特殊设置的项目，以及通用配置说明与示例。
 ---
 
 # 各平台设置

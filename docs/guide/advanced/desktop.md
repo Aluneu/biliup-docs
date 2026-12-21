@@ -1,5 +1,5 @@
 ---
-description: biliup 桌面版与 biliup-app 的区别、安装方式与各自适用场景。
+description: biliup 桌面版与 biliup-app 的区别与选择：桌面版安装和适用场景，以及 biliup-app 投稿与稿件管理客户端的功能和安装方式。
 ---
 
 # 桌面端：biliup 桌面版与 biliup-app

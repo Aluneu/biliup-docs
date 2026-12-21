@@ -1,5 +1,5 @@
 ---
-description: 用 biliup 下载抖音与 TikTok 视频，Cookie 获取与风控处理。
+description: 用 biliup 下载抖音与 TikTok 视频：格式枚举、清晰度选择、Cookie 获取、风控处理方法与支持的 URL 形式说明。
 ---
 
 # 抖音 / TikTok 下载

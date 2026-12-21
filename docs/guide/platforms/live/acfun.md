@@ -1,6 +1,8 @@
 ---
-description: 在 biliup 中录制 AcFun 直播，链接格式、下载器选择与常见问题。
+description: 在 biliup 中录制 AcFun 直播：直播间链接格式、默认 mesio 下载器的使用、相关录制参数与常见问题说明。
 ---
+
+# AcFun 直播录制
 
 ::: info
 * 直播间链接格式：`https://live.acfun.cn/live/123456`（123456 为房间号）。

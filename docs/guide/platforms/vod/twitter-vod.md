@@ -1,5 +1,5 @@
 ---
-description: 用 biliup 下载 Twitter / X 视频。
+description: 用 biliup 下载 Twitter / X 视频：列出可用格式、选择清晰度、基本下载命令以及支持的 URL 形式说明。
 ---
 
 # Twitter / X 下载

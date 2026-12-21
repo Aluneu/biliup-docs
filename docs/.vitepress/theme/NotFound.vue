@@ -10,7 +10,7 @@ const { isDark } = useData()
       <h1>这一页不存在</h1>
       <p class="nf-text">链接可能写错了，或者文档改版后地址变了。</p>
       <div class="nf-actions">
-        <a class="nf-btn" href="/guide/getting-started/上手/">看快速上手</a>
+        <a class="nf-btn" href="/guide/getting-started/">看快速上手</a>
         <a class="nf-btn ghost" href="/">回首页</a>
       </div>
       <p class="nf-hint">

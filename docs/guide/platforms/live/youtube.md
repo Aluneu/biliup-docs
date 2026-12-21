@@ -1,6 +1,8 @@
 ---
-description: YouTube 直播与视频的录制，RSS 订阅解析、yt-dlp 枚举与下载器选择。
+description: 在 biliup 中录制 YouTube 直播与视频：RSS 订阅解析、yt-dlp 格式枚举、Cookie 登录、回放下载日期与编码偏好配置。
 ---
+
+# YouTube 直播录制
 
 ::: info
 * 直播间 / 频道链接格式：`https://www.youtube.com/@频道名/videos`（频道名替换为目标频道）。

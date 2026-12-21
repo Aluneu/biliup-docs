@@ -1,5 +1,5 @@
 ---
-description: 用 biliup 下载 Vimeo 视频。
+description: 用 biliup 下载 Vimeo 视频：基本下载命令、支持的 URL 形式、清晰度选择与常见问题处理说明。
 ---
 
 # Vimeo 下载

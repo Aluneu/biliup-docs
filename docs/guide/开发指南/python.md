@@ -1,5 +1,5 @@
 ---
-description: Python 侧收敛为 API 绑定后的用法，stream-gears 模块与调用示例。
+description: biliup Python 侧开发指南：收敛为 API 绑定后的用法、stream-gears 模块说明、Python 环境搭建步骤与调用示例。
 ---
 
 # Python 开发

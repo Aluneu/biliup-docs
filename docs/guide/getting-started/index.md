@@ -1,5 +1,6 @@
 ---
-description: biliup 快速上手：一条命令启动服务，通过 WebUI 添加直播间，自动录制并投稿到 B 站。
+title: 快速开始
+description: biliup 快速上手：一条命令启动服务，通过 WebUI 添加直播间，自动录制并投稿到 B 站；附默认行为说明与进阶阅读入口。
 ---
 
 <div class="qs-hero">

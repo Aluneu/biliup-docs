@@ -1,6 +1,8 @@
 ---
-description: 在 biliup 中录制 Bigo 直播，默认下载器与常见问题。
+description: 在 biliup 中录制 Bigo Live 直播：直播间链接格式、默认下载器配置、相关参数与常见问题排查说明。
 ---
+
+# Bigo Live 直播录制
 
 ::: info
 * 直播间链接格式：`https://www.bigo.tv/123456`（123456 为频道号）。

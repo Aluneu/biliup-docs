@@ -1,5 +1,5 @@
 ---
-description: 用 biliup 下载快手视频。
+description: 用 biliup 下载快手视频：基本下载命令、支持的 URL 形式，以及面对平台风控时的注意事项与使用建议。
 ---
 
 # 快手下载

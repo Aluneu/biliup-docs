@@ -1,6 +1,13 @@
 import mdItCustomAttrs from "markdown-it-custom-attrs";
-import { defineConfig } from "vitepress";
+import { defineConfig, type HeadConfig } from "vitepress";
 import { set_sidebar } from "../guide/set_sidebar.mts";
+import { SITE_NAME, lastModified, structuredData, urlFromRelativePath } from "./seo.mts";
+
+const jsonLd = (data: Record<string, unknown>): HeadConfig => [
+  "script",
+  { type: "application/ld+json" },
+  JSON.stringify(data).replace(/</g, "\\u003c"),
+];
 
 export default defineConfig({
   base: "/",
@@ -10,7 +17,22 @@ export default defineConfig({
   // appearance 默认跟随系统
   // appearance 默认跟随系统，用户可手动切换
   description: "高性能直播录制与视频投稿工具 - CLI + WebUI 交互",
-  sitemap: { hostname: "https://doc.biliup.rs" },
+  sitemap: {
+    hostname: "https://doc.biliup.rs",
+    transformItems(items) {
+      return items.map((item) => {
+        const pathname = decodeURIComponent(new URL(item.url, "https://doc.biliup.rs").pathname);
+        const rel =
+          pathname === "/"
+            ? "index.md"
+            : pathname.endsWith("/")
+              ? `${pathname.slice(1)}index.md`
+              : pathname.slice(1).replace(/\.html$/, ".md");
+        const lastmod = lastModified(rel);
+        return lastmod ? { ...item, lastmod } : item;
+      });
+    },
+  },
   head: [
     ["meta", { name: "author", content: "biliup" }],
     ["meta", { name: "keywords", content: "biliup,直播录制,B站投稿,录播,上传,自动投稿,直播录制工具" }],
@@ -18,24 +40,40 @@ export default defineConfig({
     ["meta", { property: "og:type", content: "website" }],
     ["meta", { property: "og:site_name", content: "biliup 文档" }],
     ["meta", { property: "og:locale", content: "zh_CN" }],
-    ["meta", { property: "og:image", content: "https://doc.biliup.rs/home.webp" }],
+    ["meta", { property: "og:image", content: "https://doc.biliup.rs/og.png" }],
+    ["meta", { property: "og:image:type", content: "image/png" }],
+    ["meta", { property: "og:image:width", content: "1200" }],
+    ["meta", { property: "og:image:height", content: "630" }],
+    ["meta", { property: "og:image:alt", content: "biliup 文档 — 高性能直播录制与视频投稿工具" }],
     ["meta", { name: "twitter:card", content: "summary_large_image" }],
-    ["meta", { name: "twitter:image", content: "https://doc.biliup.rs/home.webp" }],
+    ["meta", { name: "twitter:image", content: "https://doc.biliup.rs/og.png" }],
+    ["meta", { name: "twitter:image:alt", content: "biliup 文档 — 高性能直播录制与视频投稿工具" }],
     ["link", { rel: "icon", href: "/favicon.ico" }],
     ["link", { rel: "apple-touch-icon", href: "/icon.png" }],
   ],
   transformHead({ pageData }) {
-    const rel = pageData.relativePath.replace(/index\.md$/, "").replace(/\.md$/, ".html");
-    const url = `https://doc.biliup.rs/${rel.split("/").map(encodeURIComponent).join("/")}`;
+    if (pageData.isNotFound) {
+      return [["meta", { name: "robots", content: "noindex" }]];
+    }
+    const relativePath = pageData.relativePath;
+    const url = urlFromRelativePath(relativePath);
     const desc = pageData.frontmatter.description || pageData.description;
-    const tags = [
+    const rawTitle = pageData.title && pageData.title !== "biliup" ? pageData.title : "";
+    const pageTitle = rawTitle ? `${rawTitle} · ${SITE_NAME}` : SITE_NAME;
+    // 首页 frontmatter 已设置 titleTemplate: false，og:title 不再追加站点后缀
+    const ogTitle = relativePath === "index.md" ? rawTitle || SITE_NAME : pageTitle;
+    const tags: HeadConfig[] = [
       ["link", { rel: "canonical", href: url }],
       ["meta", { property: "og:url", content: url }],
-      ["meta", { property: "og:title", content: pageData.title ? `${pageData.title} · biliup 文档` : "biliup 文档" }],
+      ["meta", { property: "og:title", content: ogTitle }],
+      ["meta", { name: "twitter:title", content: ogTitle }],
     ];
     if (desc) {
       tags.push(["meta", { property: "og:description", content: desc }]);
       tags.push(["meta", { name: "twitter:description", content: desc }]);
+    }
+    for (const data of structuredData({ relativePath, title: rawTitle, description: desc })) {
+      tags.push(jsonLd(data));
     }
     return tags;
   },

@@ -1,5 +1,5 @@
 ---
-description: 在 Android 的 Termux 中原生运行 biliup 录制与投稿，含常驻与省电设置。
+description: 在 Android 的 Termux 中原生运行 biliup：安装基础依赖与 biliup 二进制、录制和投稿配置、后台常驻与省电设置。
 ---
 
 # Termux 安装教程（Android）

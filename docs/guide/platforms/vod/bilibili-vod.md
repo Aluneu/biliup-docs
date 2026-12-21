@@ -1,5 +1,5 @@
 ---
-description: 用 biliup 下载 B 站点播视频：多分 P、番剧、清晰度选择与登录 Cookie。
+description: 用 biliup 下载 B 站点播视频：支持多分 P、番剧与清晰度选择、登录 Cookie，以及仅音频、封面、字幕等参数和 URL 形式。
 ---
 
 # B 站视频下载

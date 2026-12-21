@@ -1,6 +1,8 @@
 ---
-description: 在 biliup 中录制 niconico 直播，链接格式与下载器选择。
+description: 在 biliup 中录制 niconico 直播：直播间链接格式、下载器选择、登录信息配置与常见录制问题说明。
 ---
+
+# niconico 直播录制
 
 ::: info
 * 直播间链接格式：`https://live.nicovideo.jp/watch/lv123456`（lv123456 为直播 ID）。

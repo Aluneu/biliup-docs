@@ -1,6 +1,8 @@
 ---
-description: 在 biliup 中录制猫耳 FM 直播，链接格式与下载器选择。
+description: 在 biliup 中录制猫耳 FM 直播：直播间链接格式、默认下载器选择、相关参数配置与常见录制问题说明，快速完成开播录制。
 ---
+
+# 猫耳 FM 直播录制
 
 ::: info
 * 直播间链接格式：`https://fm.missevan.com/live/123456`（123456 为房间号）。

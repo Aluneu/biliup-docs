@@ -1,5 +1,5 @@
 ---
-description: Rust 工作区结构、编译运行、REST 路由注册与弹幕协议的开发指南。
+description: biliup Rust CLI 开发指南：工作区结构、Rust 环境搭建与编译运行方式、REST 路由注册方法以及弹幕协议的实现约定。
 ---
 
 # Rust CLI 开发

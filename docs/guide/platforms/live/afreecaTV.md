@@ -1,6 +1,8 @@
 ---
-description: 在 biliup 中录制 AfreecaTV 直播，链接格式、下载器选择与常见问题。
+description: 在 biliup 中录制 AfreecaTV 直播：直播间链接格式、下载器选择、登录信息配置以及录制常见问题。
 ---
+
+# AfreecaTV 直播录制
 
 ::: info
 * 直播间链接格式：`https://play.afreecatv.com/用户名/123456`（用户名为主播 ID，123456 为频道号）。

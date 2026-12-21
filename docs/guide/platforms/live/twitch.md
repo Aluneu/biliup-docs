@@ -1,6 +1,8 @@
 ---
-description: 在 biliup 中录制 Twitch 直播，含画质、广告与下载器配置。
+description: 在 biliup 中录制 Twitch 直播：画质与广告处理、下载器选择、弹幕录制、登录信息以及回放录制配置说明。
 ---
+
+# Twitch 直播录制
 
 ::: info
 * 直播间链接格式：`https://www.twitch.tv/用户名`（用户名为频道名）。

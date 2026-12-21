@@ -1,6 +1,8 @@
 ---
-description: 在 biliup 中录制 TwitCasting 直播，链接格式与下载器选择。
+description: 在 biliup 中录制 TwitCasting 直播：画质档位、密码房、弹幕录制开关与登录 Cookie 等配置说明。
 ---
+
+# TwitCasting 直播录制
 
 ::: info
 * 直播间链接格式：`https://twitcasting.tv/用户名`（用户名为频道名）。

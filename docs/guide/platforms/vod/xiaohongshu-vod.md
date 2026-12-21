@@ -1,5 +1,5 @@
 ---
-description: 用 biliup 下载小红书视频，支持 xhslink 短链。
+description: 用 biliup 下载小红书视频：支持 xhslink 短链与完整笔记页链接、格式选择、登录方式与 URL 支持形式。
 ---
 
 # 小红书下载
