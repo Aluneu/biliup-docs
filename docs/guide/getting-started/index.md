@@ -71,4 +71,4 @@ description: biliup 快速上手：一条命令启动服务，通过 WebUI 添�
 </ol>
 </details>
 
-<p class="qs-footnote">本文档对应 biliup <b>v1.4.0</b> · 桌面客户端在<a href="https://github.com/biliup/biliup-app-new">独立仓库</a>维护 · 以 <a href="https://github.com/biliup/biliup">主仓库</a>实际代码为准</p>
+<p class="qs-footnote">本文档对应 biliup <b>v1.5.1</b> · 桌面客户端在<a href="https://github.com/biliup/biliup-app-new">独立仓库</a>维护 · 以 <a href="https://github.com/biliup/biliup">主仓库</a>实际代码为准</p>

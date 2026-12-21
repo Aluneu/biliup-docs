@@ -63,10 +63,33 @@ biliup download -p 2 https://www.bilibili.com/video/BV1xx411x7xx
 | `-p, --page` | 多 P 视频的分 P 序号（从 1 开始） | 第 1 P |
 | `--vod` | 强制使用点播（VOD）下载链路 | 自动判断 |
 | `--live` | 强制使用直播流下载链路 | 自动判断 |
+| `--audio-only` | 仅下载音频（优先纯音频轨；仅有合流且存在 FFmpeg 时自动分离音轨） | 关闭 |
+| `--cover-only` | 仅下载视频封面图 | 关闭 |
+| `--subtitle-only` | 仅下载视频字幕（输出为 SRT） | 关闭 |
+| `--subtitle-lang <LANG>` | 配合 `--subtitle-only` 优先选择的字幕语言，如 `zh-CN`、`ai-zh`、`en` | — |
+| `--all-pages` | 下载多 P 视频的全部分 P | 关闭 |
+| `--pages <SPEC>` | 批量下载指定分 P 范围，如 `1-5`、`1,3,5-8`（支持 `all`） | — |
+
+> `--audio-only`、`--cover-only`、`--subtitle-only`、`--all-pages`、`--pages` 为 v1.5.0 新增，只作用于点播链路。
 
 ::: warning `-q` / `-l` / `-p` 与 `--live` 互斥
 这三个参数只对点播链路有效。同时传 `--live` 会直接报错。
 :::
+
+## 批量与附属下载
+
+```bash
+# 仅字幕：指定优先语言（未指定时按平台默认顺序）
+biliup download --subtitle-only --subtitle-lang zh-CN https://www.bilibili.com/video/BV1xx411x7xx
+
+# 仅封面或仅音频
+biliup download --cover-only https://www.bilibili.com/video/BV1xx411x7xx
+biliup download --audio-only https://www.youtube.com/watch?v=xxxxxxxxxxx
+
+# 多 P 视频：全部下载，或指定范围
+biliup download --all-pages https://www.bilibili.com/video/BV1xx411x7xx
+biliup download --pages 1,3,5-8 https://www.bilibili.com/video/BV1xx411x7xx
+```
 
 ## `--vod` 和 `--live` 什么时候用
 

@@ -1,5 +1,5 @@
 ---
-description: biliup 各版本变更记录，含新功能、修复与需要手动处理的升级项，最新 v1.4.0。
+description: biliup 各版本变更记录，含新功能、修复与需要手动处理的升级项，最新 v1.5.1。
 ---
 
 # 更新日志
@@ -17,6 +17,42 @@ description: biliup 各版本变更记录，含新功能、修复与需要手动
 | 💡 | 新添加的功能 |
 | 🔧 | 已修复的问题 |
 | ⚠️ | 需要手动操作的更新（配置变更、不兼容修改等）|
+
+---
+
+## v1.5.1
+
+> 发布时间：2026-12-21
+
+本版本为移动端与点播链路的修复版本。
+
+- 🔧 **Android App 白屏修复**：严格 CSP 下剪辑台 Schema 校验调用 `ajv` 动态编译（`Function`）抛出 `EvalError`，导致首页落入错误边界；改为零 `eval` 的校验实现
+- 🔧 **B 站点播解析回退**：`/wbi/view` 遇 412 / -352 增加回退，兼容 DASH / Durl 字段的 `snake_case` 与 `camelCase` 命名并去重合并
+- 🔧 **移动端关闭 `fleet-net`**：Android 与 iOS 均不再启用 iroh / relay，移除 `0.0.0.0:19160` 监听与网络接口轮询，消除 SELinux 拒绝并缩减原生库体积；移动端仅作单机使用
+- 💡 **Android 原生体验**：返回键子页回退与根页退后台保活、Edge-to-Edge 安全区、通知授权后前台服务即时拉起、同源下载桥写入 `MediaStore`、启动页轮询与重引导
+- 🔧 **Android 16KB ELF 页对齐**：升级 NDK 28 并传入 `-Wl,-z,max-page-size=16384`，满足 Android 15+ 与 Google Play 要求
+- 🔧 移动端下载跳过外部 FFmpeg 探测，直接使用纯 Rust fMP4 混流
+
+[完整对比 v1.5.0 → v1.5.1](https://github.com/biliup/biliup/compare/v1.5.0...v1.5.1)
+
+---
+
+## v1.5.0
+
+> 发布时间：2026-12-20
+
+本版本核心是面向 AI Agent 的统一 CLI 与创作者工作流能力。
+
+- 💡 **面向 AI Agent 的统一 CLI**：新增 `--json` / `--jsonl` / `--fields` / `--stdin-json` / `--dry-run` / `--yes` / `--no-interactive` / `--read-only` / `--quiet` / `--timeout` / `--account` / `--context` 等全局参数，统一错误码与退出码，日志与机器输出分离，敏感凭据自动脱敏并记录本地审计日志。详见 [Agent CLI 与自动化](/guide/reference/agent-cli.html)
+- 💡 **全链路命令族**：新增 `auth`、`context`、`search`、`trending`、`video`、`template`、`history`、`favorite`、`watchlater`、`comment`、`danmaku`、`dynamic`、`message`、`analytics`、`live`、`record`、`media`、`task`、`config`、`events`、`workflow`、`agent`、`plugin`、`skill`、`mcp`、`doctor`、`self`、`commands`、`schema` 等顶层命令；原有命令保持兼容
+- 💡 **8 个模块化 Skills**：根 `SKILL.md` 作为路由索引，配套 `biliup-auth` / `biliup-search` / `biliup-video` / `biliup-live-record` / `biliup-download-media` / `biliup-community` / `biliup-analytics` / `biliup-automation`。详见 [Skill 集成](/guide/skill/)
+- 💡 **原生 MCP Server**：`biliup mcp serve` 以 stdio 提供 JSON-RPC 2.0 MCP 服务，支持 `--read-only`、`--domains` 与写工具两阶段确认
+- 💡 **插件、事件与工作流**：`biliup plugin` 生命周期与 SHA-256 校验；`biliup events listen` 事件订阅与 Webhook；`biliup workflow` YAML/TOML 多步骤编排与人工审批；`biliup agent` 人设、知识库与审批队列
+- 💡 **`biliup download` 新增参数**：`--audio-only`（仅音频）、`--cover-only`（仅封面）、`--subtitle-only` 与 `--subtitle-lang`（字幕，输出 SRT）、`--all-pages` / `--pages`（多 P 选集）
+- 💡 **本地媒体工具箱 `biliup media`**：info / repair / remux / clip / split / concat / mux / extract-audio / keyframes / render-danmaku / transcribe / highlights 等
+- 🔧 **移动端发布流水线**：Android 与 iOS 独立发布；无 Apple 证书时生成可重签的 `biliup-ios-unsigned.ipa`；iOS 关闭 `fleet-net` 修复链接错误
+
+[完整对比 v1.4.0 → v1.5.0](https://github.com/biliup/biliup/compare/v1.4.0...v1.5.0)
 
 ---
 

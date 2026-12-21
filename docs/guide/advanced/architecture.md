@@ -68,7 +68,7 @@ npm run dev
 
 | Crate | 说明 |
 |---|---|
-| `biliup-cli` | 命令行入口 + Web API 服务，整合所有功能 |
+| `biliup-cli` | 命令行入口 + Web API 服务，整合所有功能；v1.5.0 起内置 Agent 执行层（统一 JSON 协议、MCP Server、插件 / 事件 / 工作流与 Skills），见 [Agent CLI 与自动化](/guide/reference/agent-cli.html) |
 | `biliup` | 核心库：直播解析、下载器调度、B站上传 |
 | `danmaku` | 弹幕客户端（Rust），支持多平台弹幕录制，输出 XML |
 | `danmaku-factory` | 内置的 XML → ASS 转换（原生 Rust，v1.3.0 新增；不再依赖外部 DanmakuFactory 可执行文件） |
@@ -146,8 +146,9 @@ Python 包的存在意义：供非 Rust / 非 Node 环境调用上传、下载�
 | `render_recipes` / `render_assets` / `render_recipe_assets` / `render_jobs` / `render_sources` / `render_job_assets` | 录后合成的配方、素材与任务（v1.3.0 新增） |
 | `upload_observation_tasks` / `upload_observation_files` | 上传队列与活动记录（v1.3.0 新增） |
 | `processed_video_sources` | 分段处理成品与其原片 / 中间文件的对应关系（v1.3.4 新增，清理时按此连带删除来源） |
+| `vod_downloads` | 点播下载任务与状态持久化（v1.4.0 新增） |
 
-> 结构以 `crates/biliup-cli/migrations/` 下的迁移文件为准，当前主库共 **17** 个迁移（`1_initial` … `17_processed_video_sources`）；Fleet 库 `fleet_migrations/` 共 **7** 个。
+> 结构以 `crates/biliup-cli/migrations/` 下的迁移文件为准，当前主库共 **20** 个迁移（`1_initial` … `20_vod_downloads`）；Fleet 库 `fleet_migrations/` 共 **9** 个（`1_fleet` … `9_ha_yielded`）。
 
 ---
 
@@ -196,8 +197,8 @@ biliup 有两个基于 [Tauri](https://tauri.app/) 的桌面程序，用途不�
 
 | 形态 | 说明 | 源码 |
 |---|---|---|
-| **biliup 桌面版** | Tauri v2 外壳，**进程内启动 `biliup server`**，窗口里打开 WebUI；安装包内置 FFmpeg 与 `render-tools/` 字体；版本跟随主项目（当前 `1.4.0`），出 Windows 安装包（`.exe` / `.msi`） | 主仓库 `tauri-app/` |
-| **biliup 移动端** | 与桌面版**同一套 Tauri v2 实现**，v1.4.0 起提供 Android（`.apk` / `.aab`）与 iOS（IPA）。Android 带前台服务保活；iOS 关闭 `fleet-net`，仅单机使用。详见[移动端 App](/guide/getting-started/安装部署/mobile.html) | 主仓库 `tauri-app/src-tauri/mobile/` |
+| **biliup 桌面版** | Tauri v2 外壳，**进程内启动 `biliup server`**，窗口里打开 WebUI；安装包内置 FFmpeg 与 `render-tools/` 字体；版本跟随主项目（当前 `1.5.1`），出 Windows 安装包（`.exe` / `.msi`） | 主仓库 `tauri-app/` |
+| **biliup 移动端** | 与桌面版**同一套 Tauri v2 实现**，v1.4.0 起提供 Android（`.apk` / `.aab`）与 iOS（IPA）。Android 带前台服务保活；v1.5.1 起 Android / iOS 均关闭 `fleet-net`，仅作单机使用；iOS 分发未签名 IPA（需自行重签）。详见[移动端 App](/guide/getting-started/安装部署/mobile.html) | 主仓库 `tauri-app/src-tauri/mobile/` |
 | **biliup-app** | 独立的 B站投稿 / 稿件管理客户端，不负责录制；独立版本号（`app-v*`），覆盖 Windows / macOS / Linux | [biliup-app-new](https://github.com/biliup/biliup-app-new) 独立仓库 |
 
 > 两种桌面程序都**没有** sidecar 子进程：服务直接跑在桌面进程里。详见[桌面端](/guide/advanced/desktop.html)。

@@ -1,16 +1,14 @@
 ---
-description: 把 biliup 封装成 AI Agent 的 Skill，可用命令、调用方式与安全边界。
+description: biliup 的 Agent 集成：根 SKILL.md、8 个模块化 Skills、统一 JSON 协议、MCP Server、插件与自动化工作流。
 ---
 
 # Skill 集成（AI Agent 扩展）
 
-biliup 提供了 [Skill](https://github.com/biliup/biliup/blob/master/SKILL.md)，允许 AI Agent（如 Codex、Claude、Cursor）直接调用 biliup 命令行工具，让 Agent 成为真正的 up 主。
+v1.5.0 起，biliup 将面向 AI Agent 的能力直接内置到 CLI 中：统一的 `--json` 协议与安全门禁、原生 MCP Server、插件/事件/工作流系统，以及一份根 Skill 索引（`SKILL.md`）和 8 个按领域拆分的模块化 Skills。Agent（如 Codex、Claude Code、Cursor）可以按需加载对应 Skill，直接调用 biliup 完成检索、投稿、录制管理、下载与数据分析。
 
 ---
 
 ## 快速开始
-
-### 安装 Skill
 
 在支持 Skill 的 AI Agent 环境中运行：
 
@@ -18,109 +16,120 @@ biliup 提供了 [Skill](https://github.com/biliup/biliup/blob/master/SKILL.md)�
 npx skills add biliup/biliup
 ```
 
-安装后，Agent 即可识别 biliup 相关指令，自动调用 CLI 进行投稿、录制管理等操作。
+安装后，Agent 会先读取根 `SKILL.md` 的安装说明与分流表，再按任务加载 `skills/biliup-*/SKILL.md` 中的领域 Skill。
+
+也可以先用 CLI 查看内置内容：
+
+```bash
+biliup --json skill list
+biliup --json skill show biliup-search
+biliup --json skill install --all --agent claude --dry-run
+```
+
+> Skill 只负责约定与路由，实际命令由本机的 `biliup` CLI 执行，请先按下文「安装 biliup CLI」完成安装。
 
 ---
 
-## 支持的命令
+## 内置 Skills
 
-Skill 封装了以下 biliup CLI 子命令，Agent 可根据上下文自动选择：
-
-| 命令 | 说明 |
-|---|---|
-| `biliup server --auth` | 启动 WebUI 服务（最常用） |
-| `biliup login` | 登录 B站并保存登录信息 |
-| `biliup upload` | 上传视频 |
-| `biliup append` | 向已发布稿件追加视频分 P |
-| `biliup download` | 下载视频 |
-| `biliup list` | 列出所有已上传的视频 |
-| `biliup show` | 打印视频详情 |
-| `biliup edit` | 编辑已有稿件（只改显式指定的字段，v1.3.8 起） |
-| `biliup comments` | 查看视频评论 |
-| `biliup reply` | 回复视频评论 |
-| `biliup renew` | 手动验证并刷新登录信息 |
-| `biliup dump-flv` | 输出 FLV 文件元数据（用于调试录制问题） |
-| `biliup season list \| sections \| add \| remove \| sort` | 管理自己的 B站合集与小节顺序 |
-| `biliup user list \| reset-password <用户名>` | 管理 WebUI 登录用户（重置密码需在服务的工作目录执行） |
-| `biliup node join \| leave \| status` | 加入 / 退出 Fleet 控制面、查看节点状态 |
-| `biliup --help` | 查看完整帮助 |
+| Skill | 适用场景 | 主要命令 |
+|-------|---------|---------|
+| `biliup-auth` | 登录、多账号切换、刷新凭证、本地/远程上下文 | `auth`、`context`、`login`、`renew` |
+| `biliup-search` | 搜索视频/UP主/直播、热搜、排行榜、每周必看、社交关系 | `search`、`trending`、`user` |
+| `biliup-video` | 视频详情、字幕与文稿、章节与 AI 总结、投稿、草稿、模板、合集 | `video`、`template`、`season`、`upload`、`append`、`edit`、`show`、`list` |
+| `biliup-live-record` | 直播间状态、关注开播列表、本人开播管理、录制任务增删改启停、历史场次 | `live`、`record`、`server`、`node` |
+| `biliup-download-media` | 12 平台视频/音频/字幕/封面下载、FLV 元数据、本地媒体处理与转写 | `download`、`dump-flv`、`media` |
+| `biliup-community` | 观看历史、稍后再看、收藏夹、评论与回复草稿、弹幕导出、动态与私信 | `history`、`watchlater`、`favorite`、`comment`、`danmaku`、`dynamic`、`message` |
+| `biliup-analytics` | 创作者数据概览、单稿分析、多稿对比、快照趋势、周报/月报导出 | `analytics` |
+| `biliup-automation` | MCP Server、插件管理、事件监听、工作流编排、审批队列、任务与配置管理 | `mcp`、`plugin`、`events`、`workflow`、`agent`、`task`、`config`、`doctor`、`self`、`skill` |
 
 ---
 
-## 使用场景示例
+## 核心约定
 
-### 场景一：Agent 帮你投稿
-
-> **你对 Agent 说：** "帮我把 `video.mp4` 上传到 B站，标题叫「今日直播录像」，分区选「游戏」"
-
-Agent 会自动执行：
+### 机器可读输出与安全门禁
 
 ```bash
-# 1. 登录（如未登录）
-biliup login
-
-# 2. 上传
-biliup upload video.mp4 --title "今日直播录像" --tid 17
+biliup --json --read-only search video rust --page-size 5
+biliup --json video upload video.mp4 --title "直播录像" --tid 171 --dry-run --no-interactive
 ```
 
-### 场景二：Agent 管理录制任务
+- 全局参数放在子命令之前；`--json` / `--jsonl` 输出结构化结果，日志写入 `stderr`
+- 写操作先用 `--dry-run --json --no-interactive` 预演，用户确认后再加 `--yes`
+- `--read-only` 阻断全部变更操作；`--account` / `--context` 选择账号与执行上下文
+- 输出自动脱敏 Cookie、Token 与推流密钥
 
-> **你对 Agent 说：** "帮我启动 biliup，我要录制 B站直播间 123456"
+完整参数、退出码与命令地图见 [Agent CLI 与自动化](/guide/reference/agent-cli.html)。
 
-Agent 会自动执行：
+### MCP Server
 
 ```bash
-# 启动 WebUI 服务
-biliup server --auth
-
-# 然后通过 REST API 添加主播（或由你手动在 WebUI 中操作）
+biliup mcp serve --read-only
+biliup mcp serve --domains search,video,analytics
 ```
 
-### 场景三：Agent 查看投稿状态
+以 stdio 提供 JSON-RPC 2.0 MCP 服务。未加 `--allow-write` 时写工具需要 `"confirm": true` 的两阶段确认。
 
-> **你对 Agent 说：** "我上次上传的视频现在什么状态？"
-
-Agent 会自动执行：
+### 常用示例
 
 ```bash
-biliup list
-biliup show <vid>
+# 检索与视频理解
+biliup --json search video rust --order plays --page-size 10
+biliup --json video get BV1xx411x7xx
+biliup --json video summary BV1xx411x7xx
+
+# 投稿预演
+biliup --json video precheck --config upload.toml
+biliup --json video upload video.mp4 --template "录播模板" --dry-run --no-interactive
+
+# 管理录制任务（本地或远端上下文）
+biliup --json record list
+biliup --context prod --json record list
+
+# 下载与转写
+biliup --json download "<url>" --list-formats
+biliup --json media transcribe recording.flv -o recording.srt
+
+# 创作者数据
+biliup --json analytics overview --days 30
+biliup --json analytics snapshot save
 ```
 
 ---
 
-## 安装方式对照
+## 安装 biliup CLI
 
-Skill 依赖 biliup CLI 本身，请确保环境中已安装 biliup：
+Skill 依赖本机的 `biliup` CLI：
 
 | 环境 | 安装方式 |
-|---|---|
+|------|---------|
 | 通用（推荐） | `npx @biliup/cli` 直接运行，或 `npm i -g @biliup/cli` 全局安装（需 Node.js 18+，装的是预编译二进制） |
 | Windows | `npm i -g @biliup/cli`，或下载 [Releases](https://github.com/biliup/biliup/releases/latest) 预编译二进制解压即用 |
 | Docker | 使用镜像 `ghcr.io/biliup/caution:latest` |
-| uv / pip | `uv tool install biliup`。注意 PyPI 只发源码包，本机需有 **Rust 工具链**现场编译 |
-
-> npm 方式与直接下载预编译二进制得到的是同一个 CLI，命令行参数完全一致。
+| uv / pip | `uv tool install biliup`。PyPI 只发源码包，本机需有 **Rust 工具链**现场编译 |
 
 安装后验证：
 
 ```bash
 biliup --version
+biliup --json commands
 ```
 
 ---
 
 ## 注意事项
 
-- Skill 本身不存储 B站账号信息，登录状态保存在 `cookies.json` 中
-- 上传前请确保已通过 `biliup login` 或 WebUI 完成登录
-- 使用 `server --auth` 启动服务会开启登录认证，首次访问 WebUI 时需注册管理员账号并设置密码，建议使用强密码避免未授权访问。
-- 详细 CLI 参数请参阅 [命令行参考](/guide/reference/cli.html)
+- Skill 本身不存储 B 站账号信息；登录状态保存在 `cookies.json` 或配置目录下的多账号文件中
+- 上传前请确保已通过 `biliup auth login`、`biliup login` 或 WebUI 完成登录
+- 使用 `biliup server --auth` 启动服务会开启登录认证，首次访问 WebUI 需注册管理员账号；不要将未认证的服务暴露到非回环地址
+- 不要在对话、日志或脚本中回显原始 Cookie、Token 与投稿凭据
+- 传统 CLI 参数见 [命令行参考](/guide/reference/cli.html)
 
 ---
 
 ## 相关链接
 
 - [SKILL.md 源码](https://github.com/biliup/biliup/blob/master/SKILL.md)
+- [模块化 Skills 目录](https://github.com/biliup/biliup/tree/master/skills)
 - [biliup Releases](https://github.com/biliup/biliup/releases/latest)
 - [技能市场（Skills Marketplace）](https://github.com/features/skills)

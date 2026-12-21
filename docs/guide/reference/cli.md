@@ -1,47 +1,29 @@
 ---
-description: biliup 命令行完整参考，server、upload、edit、append、season、node 等子命令与全部参数。
+description: biliup 命令行参考，server、upload、edit、append、download、season、node 等命令参数，以及 v1.5.0 起的 Agent 全局参数与命令族。
 ---
 
 # CLI 命令行参考
 
-获取命令帮助：`biliup --help`
+获取帮助与自描述清单：`biliup --help`、`biliup --json commands`、`biliup --json schema <command>`。
 
-```
-Upload video to bilibili.
+v1.5.1 的顶层命令分为 Agent 系列与传统命令两部分，传统命令保持兼容。完整参数以本机 `biliup --help` 输出为准。
 
+```text
 Usage: biliup [OPTIONS] <COMMAND>
 
-Commands:
-  login      登录B站并保存登录信息
-  renew      手动验证并刷新登录信息
-  upload     上传视频
-  append     是否要对某稿件追加视频
-  show       打印视频详情
-  edit       编辑已有稿件，只修改显式指定的字段
-  comments   查看视频评论
-  reply      回复视频评论，默认只打印将要回复的内容
-  dump-flv   输出flv元数据
-  download   下载视频
-  server     启动web服务，默认端口19159
-  season     管理自己的合集：列合集、查小节、加入 / 移出稿件、排序
-  user       管理 Web 界面的登录用户
-  node       把这台机器加入 Fleet 控制面或退出
-  list       列出所有已上传的视频
-  help       Print this message or the help of the given subcommand(s)
+Agent 与业务命令：
+  auth / context / search / trending / video / template / history / favorite / watchlater
+  comment / danmaku / dynamic / message / analytics / live / record / media / task
+  config / events / workflow / agent / plugin / skill / mcp / doctor / self / commands / schema
 
-Options:
-  -p, --proxy <PROXY>              配置代理
-  -u, --user-cookie <USER_COOKIE>  登录信息文件 [default: cookies.json]
-      --rust-log <RUST_LOG>        日志过滤规则，如 debug；不指定时读取环境变量 RUST_LOG，都没有则为 tower_http=debug,info
-  -h, --help                       Print help
-  -V, --version                    Print version
+传统命令：
+  login / renew / upload / append / show / edit / comments / reply / dump-flv / download
+  server / season / user / node / list / help
 ```
 
 ::: info
-`-p`、`-u`、`--rust-log` 是**全局选项**，必须放在子命令之前使用。例如：`biliup -p http://proxy:8080 login`
+`-p`、`-u`、`--rust-log` 以及 Agent 全局参数（`--json`、`--read-only`、`--dry-run`、`--yes` 等）都是**全局选项**，必须放在子命令之前使用。例如：`biliup -p http://proxy:8080 login`、`biliup --json --read-only search video rust`。Agent 命令族、退出码与安全门禁详见 [Agent CLI 与自动化](/guide/reference/agent-cli.html)。
 :::
-
-
 ---
 
 ## server - 启动录制服务
@@ -324,6 +306,14 @@ biliup download [OPTIONS] <URL>
 | `-p, --page` | 多 P 视频的分 P 序号（从 1 开始，与 `--live` 互斥） | 第 1 P |
 | `--vod` | 强制使用通用视频（VOD）下载链路（与 `--live` 互斥） | 自动判断 |
 | `--live` | 强制使用直播流下载链路（与 `--vod` 互斥） | 自动判断 |
+| `--audio-only` | 仅下载音频（优先纯音频轨；仅有合流且存在 FFmpeg 时自动分离音频） | 关闭 |
+| `--cover-only` | 仅下载视频封面图 | 关闭 |
+| `--subtitle-only` | 仅下载视频字幕（输出为 SRT） | 关闭 |
+| `--subtitle-lang <LANG>` | 配合 `--subtitle-only` 优先选择的字幕语言（如 `zh-CN`、`ai-zh`、`en`） | — |
+| `--all-pages` | 下载多 P 视频的全部选集 | 关闭 |
+| `--pages <SPEC>` | 批量下载指定分 P 范围（如 `1-5`、`1,3,5-8`） | — |
+
+> `--audio-only` 至 `--subtitle-lang` 为 v1.5.0 新增，仅作用于点播链路。
 
 示例：
 ```bash
@@ -345,8 +335,14 @@ biliup download -q 1080p https://www.bilibili.com/video/BV1xx411x7xx
 # 只取音频
 biliup download -q audio https://www.youtube.com/watch?v=xxxxxxxxxxx
 
-# 下载多分 P 视频的第 2 个分 P
+# 下载多分 P 视频的第 2 个分 P，或全部分 P / 指定范围
 biliup download -p 2 https://www.bilibili.com/video/BV1xx411x7xx
+biliup download --all-pages https://www.bilibili.com/video/BV1xx411x7xx
+biliup download --pages 1,3,5-8 https://www.bilibili.com/video/BV1xx411x7xx
+
+# 仅字幕（指定优先语言）、仅封面
+biliup download --subtitle-only --subtitle-lang zh-CN https://www.bilibili.com/video/BV1xx411x7xx
+biliup download --cover-only https://www.bilibili.com/video/BV1xx411x7xx
 
 # URL 形似直播但实际是视频时，强制走 VOD 链路
 biliup download --vod https://live.bilibili.com/123456
@@ -455,7 +451,7 @@ biliup dump-flv recording_20260101.flv
 管理自己 B 站账号下的合集（Season）：列出合集、查看小节、加入 / 移出稿件、调整顺序。
 
 ```bash
-biliup season [--json] <SUBCOMMAND>
+biliup [OPTIONS] season <SUBCOMMAND>
 ```
 
 | 子命令 | 说明 |
@@ -466,7 +462,7 @@ biliup season [--json] <SUBCOMMAND>
 | `remove <EPISODE_ID>` | 从合集移出一个稿件（注意是 **episode id，不是 aid**，见 `sections` 的输出） |
 | `sort <SECTION_ID> [EPISODE_IDS...]` | 重排小节里的稿件：列出的 episode id 按给定顺序排在最前，其余保持原有顺序 |
 
-全局标志 `--json` 以 JSON 输出，便于脚本处理。
+全局标志 `--json` 需放在子命令之前（如 `biliup --json season list`），以 JSON 输出便于脚本处理。
 
 `sort` 的附加参数：
 

@@ -1,5 +1,5 @@
 ---
-description: biliup 移动端 App（Android / iOS）安装与使用：v1.4.0 新增，与桌面版同一套内核。
+description: biliup 移动端 App（Android / iOS）安装与使用：v1.4.0 新增，v1.5.1 起 Android 与 iOS 均为单机模式。
 ---
 
 # 移动端 App（Android / iOS）
@@ -36,22 +36,24 @@ App 内置完整服务端，功能与桌面版对齐：
 2. 在手机上打开安装包，允许「安装未知来源应用」
 3. 首次启动按提示授予存储权限
 
+> v1.5.1 起 Android 安装包已按 16KB ELF 页对齐构建，可在 Android 15+ 设备上运行。若需后台长时间录制，见下方「后台保活」的设置项。
+
 ::: warning 安装包可能未签名
 如果 Release 资产标注未签名，Android 会提示「无法安装」。此时需要自行用 keystore 签名，或改用通过 CLI 在终端侧部署。
 :::
 
 ### iOS
 
-iOS 提供 IPA，通常**未签名**。安装需要：
+官方 Release 提供 `biliup-ios-unsigned.ipa`（**未签名**）。安装需要：
 
 - 越狱设备直接安装，或
-- 使用自签名工具（如 AltStore / Sideloadly）配合开发者证书，或
+- 使用自签名工具（如 AltStore / Sideloadly）配合开发者证书重签，或
 - 通过 Xcode 自行编译安装
 
-::: warning iOS 是单机版
-iOS 版本**关闭了 `fleet-net`** 特性。原因是上游 `hickory-dns` / `netdev` 依赖的 macOS `SystemConfiguration` 符号在 iPhoneOS SDK 中不存在。
+::: warning 移动端均为单机版（v1.5.1 起）
+Android 与 iOS 版本**都关闭了 `fleet-net`** 特性。iOS 侧的根因是上游 `hickory-dns` / `netdev` 依赖的 macOS `SystemConfiguration` 符号在 iPhoneOS SDK 中不存在；Android 同步收窄以移除 `0.0.0.0:19160` relay 监听、避免系统网络接口探测引起的 SELinux 拒绝，并缩减原生库体积。
 
-这意味着 iOS 版**不能作为 Fleet 节点或控制面**使用，只有本地录制与投稿能力。需要多机协同时请用 Android、桌面版或服务器。
+这意味着移动端**不能作为 Fleet 节点或控制面**使用，只具备本地录制、下载与投稿能力。需要多机协同时请使用桌面版或服务器。
 :::
 
 ## 首次配置

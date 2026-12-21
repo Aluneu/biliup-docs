@@ -11,7 +11,7 @@
         <div class="bp-hero-copy">
           <div class="bp-hero-badge">
             <span class="bp-dot" aria-hidden="true"></span>
-            <span>文档构建: V1.4.0</span>
+            <span>文档构建: V1.5.1</span>
           </div>
 
           <h1 id="bp-hero-title" class="bp-hero-title">
