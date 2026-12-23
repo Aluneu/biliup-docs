@@ -1,5 +1,5 @@
 ---
-description: biliup 全局配置参考：下载器、分段规则、delay 默认值（300 秒）、上传器与上传重试（max_upload_limit），基于 v1.3.4 源码核对。
+description: biliup 全局配置参考：下载器、分段规则、delay 默认值（300 秒）、上传器与上传重试（max_upload_limit）。
 ---
 
 # 全局设置

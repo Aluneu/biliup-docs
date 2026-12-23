@@ -119,6 +119,14 @@ description: biliup 常见问题排查指南：录制不到、花屏、上传失
 - 检查 `biliup server` 是否正确启动。
 - Docker 用户确认端口映射正确。
 
+**首次注册提示「需要有效的一次性安装令牌（Setup Token）」？**
+
+- v1.3.9 起，非本机环回访问（远程 IP、反向代理、Docker 端口映射）首次注册必须填写 Setup Token：
+  - 默认令牌在启动日志里：Docker 用 `docker logs <容器名> 2>&1 | grep "Setup Token"`，其他部署直接看服务端启动输出；
+  - 也可以用环境变量 `BILIUP_SETUP_TOKEN` 指定自己的令牌（设置后所有来源都需要携带它）；
+  - 注册成功后令牌立即作废，重启服务会生成新的随机令牌。
+- 纯本机 `127.0.0.1` / `localhost` 访问的首次注册不需要令牌。详见 [REST API · 认证说明](/guide/reference/rest-api.html#认证说明)。
+
 **修改配置后不生效？**
 
 - 大部分配置在下一次录制 / 上传任务时读取；线程池、日志级别、FFmpeg 路径、`render_fonts_dir` 保存后立即生效。只有个别底层行为需要重启 `biliup`。

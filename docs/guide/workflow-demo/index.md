@@ -1,6 +1,6 @@
 ---
 title: biliup 工作原理与快速引导
-description: 从理解产品到完成首次录制并投稿的黄金路径：安装、登录、添加账号、创建投稿模板、绑定主播与默认 rm 风险，基于 v1.3.4 核对。
+description: 从理解产品到完成首次录制并投稿的黄金路径：安装、登录、添加账号、创建投稿模板、绑定主播与默认 rm 风险。
 ---
 
 # biliup 工作原理与快速引导
@@ -24,7 +24,7 @@ biliup 把直播和本地视频推送到 B 站等平台，同时提供一个 Web
 
 ### 步骤 1：启动服务并开启认证
 
-运行 `biliup server --auth`。`--auth` 是开关，不接收密码；首次访问 WebUI 时**自行设置管理员用户名与密码**（用户名输入框默认预填 `biliup`，可以改成别的，创建后不能改名）。这是 WebUI 管理员账号，不是 B站账号。
+运行 `biliup server --auth`。`--auth` 是开关，不接收密码；首次访问 WebUI 时**自行设置管理员用户名与密码**（用户名输入框默认预填 `biliup`，可以改成别的，创建后不能改名）。这是 WebUI 管理员账号，不是 B站账号。若是从远程 IP / 反向代理 / Docker 访问，首次注册还要填一个一次性安装令牌（Setup Token，启动日志里打印，或通过 `BILIUP_SETUP_TOKEN` 指定）。
 参考：[Docker 安装指引](/guide/getting-started/安装部署/docker.html) · [Windows 安装](/guide/getting-started/安装部署/windows.html)
 
 ### 步骤 2：登录 B站账号（投稿用）

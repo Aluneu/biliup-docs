@@ -1,5 +1,5 @@
 ---
-description: biliup 登录方式：B站账号扫码/Cookie 与 WebUI 管理员账号（固定 biliup）的区别，认证开启与密码设置，基于 v1.3.4 核对。
+description: biliup 登录方式：B站账号扫码/Cookie 与 WebUI 管理员账号（默认 biliup，可改）的区别，认证开启、Setup Token 与密码设置。
 ---
 
 # 登录方式详解
@@ -12,9 +12,9 @@ biliup 支持 **5 种 B站账号登录方式**，适用于不同使用场景。�
 
 ::: warning
 本文讲的是**用于投稿的 B站账号**登录方式。它与 **WebUI 管理员账号**是两套完全不同的身份：
-- **WebUI 管理员账号**：用于登录 WebUI 后台，用户名**默认预填 `biliup`（可改，创建后不可改名）**，首次访问时设置密码（开启 `--auth` 后）。
+- **WebUI 管理员账号**：用于登录 WebUI 后台，用户名**默认预填 `biliup`（可改，创建后不可改名）**，首次访问时设置密码（开启 `--auth` 后）。非本机环回访问（远程 / 反向代理 / Docker）首次注册还要填写启动日志中的一次性安装令牌（Setup Token），详见 [REST API 认证说明](/guide/reference/rest-api.html#认证说明)。
 - **B站投稿账号**：通过下方扫码 / Cookie 等方式添加，用于实际录制与投稿。
-请勿把两者混为一谈；忘记 WebUI 管理员密码无需动数据库，在服务的工作目录执行 `biliup user reset-password <用户名>` 即可重置，详见 [CLI 命令行参考 - user](/guide/reference/cli.html#user-管理-web-登录用户) 或 [WebUI 使用指南 - 忘记密码](/guide/webui/usage.html#忘记-webui-密码)。
+请勿把两者混为一谈；忘记 WebUI 管理员密码无需动数据库，在服务的工作目录执行 `biliup user reset-password <用户名>` 即可重置，详见 [CLI 命令行参考 - user](/guide/reference/cli.html#user-b站用户查询与-web-登录用户管理) 或 [WebUI 使用指南 - 忘记密码](/guide/webui/usage.html#忘记-webui-密码)。
 :::
 
 

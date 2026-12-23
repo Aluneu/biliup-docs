@@ -82,7 +82,7 @@ biliup server --bind 0.0.0.0 --auth
 :::
 
 ::: tip
-`--auth` 是布尔开关，不接收 `user:pass` 参数。开启后首次访问 WebUI 会进入注册页面，需创建管理账号（用户名默认预填 `biliup`，可改）。详见 [WebUI 认证](/guide/reference/rest-api.html#认证说明)。
+`--auth` 是布尔开关，不接收 `user:pass` 参数。开启后首次访问 WebUI 会进入注册页面，需创建管理账号（用户名默认预填 `biliup`，可改）；从非本机环回地址首次注册还要填写启动日志里的 Setup Token。详见 [WebUI 认证](/guide/reference/rest-api.html#认证说明)。
 :::
 
 ::: info 默认就是 Fleet 控制面（v1.3.1 起）
@@ -95,6 +95,25 @@ biliup server --bind 0.0.0.0 --auth
 
 不想让这台机器被其它节点接入，可以把 relay 关掉：`biliup server --relay-listen off`。完整流程见[多机录制 Fleet](/guide/advanced/fleet.html)。
 :::
+
+### server status - 探测服务状态（v1.5.0 起）
+
+```bash
+biliup server status [--url <URL>]
+```
+
+探测 biliup server 是否在运行，并顺带输出 FFmpeg 是否可用、本机 CPU / 内存，以及服务在线时的在线监控房间数。不加 `--url` 时探测本机 `http://127.0.0.1:19159`（当前上下文是远程上下文时探测该远端地址）。探测超时 3 秒，服务没运行**不会报错**，只显示「未运行」。
+
+| 参数 | 说明 | 默认值 |
+|---|---|---|
+| `--url <URL>` | 显式指定要探测的服务端地址（如 `http://10.0.0.2:19159`） | 本机 `http://127.0.0.1:19159` |
+
+```bash
+biliup server status
+biliup --json server status --url http://10.0.0.2:19159
+```
+
+`--json` 输出包含 `running`、`endpoint`、`cli_version`、`ffmpeg`、`database`、`local_resources`，服务在线时还附带 `server_status` / `system_stats` / `server_tools` 的原始响应。若服务开启了 `--auth` 而当前没带凭据，`running` 仍为 `true`，`probe_error` 会说明需要认证。
 
 
 ---
@@ -311,7 +330,7 @@ biliup download [OPTIONS] <URL>
 | `--subtitle-only` | 仅下载视频字幕（输出为 SRT） | 关闭 |
 | `--subtitle-lang <LANG>` | 配合 `--subtitle-only` 优先选择的字幕语言（如 `zh-CN`、`ai-zh`、`en`） | — |
 | `--all-pages` | 下载多 P 视频的全部选集 | 关闭 |
-| `--pages <SPEC>` | 批量下载指定分 P 范围（如 `1-5`、`1,3,5-8`） | — |
+| `--pages <SPEC>` | 批量下载指定分 P 范围（如 `1-5`、`1,3,5-8`，`all` 表示全部分 P） | — |
 
 > `--audio-only` 至 `--subtitle-lang` 为 v1.5.0 新增，仅作用于点播链路。
 
@@ -491,9 +510,9 @@ biliup season sort 678 999 1000
 
 ---
 
-## user - 管理 Web 登录用户
+## user - B站用户查询与 Web 登录用户管理
 
-管理登录 biliup 管理界面的用户。**必须在 biliup 服务的工作目录下执行**（命令直接读写 `data/data.sqlite3`）。
+`biliup user` 同时承担两类子命令：v1.5.0 起新增的 **B 站用户与社交关系查询**，以及原有的 **WebUI 登录用户管理**（`list` / `reset-password`，向后兼容）。
 
 ```bash
 biliup user <SUBCOMMAND>
@@ -501,16 +520,33 @@ biliup user <SUBCOMMAND>
 
 | 子命令 | 说明 |
 |---|---|
-| `list` | 列出所有 Web 用户 |
-| `reset-password <USERNAME>` | 重置某个用户的密码并让其所有会话失效；新密码从终端提示输入，或从标准输入读一行 |
+| `me` | 查看当前登录 B 站账号资料与关注 / 粉丝统计 |
+| `get <UID>`（别名 `info`） | 查询指定 UP 主公开资料、认证信息与粉丝 / 获赞统计 |
+| `videos <UID> [--order pubdate\|click\|stow] [--keyword <词>] [--page N] [--page-size N]` | 查询 UP 主投稿视频列表（`--page-size` 默认 20） |
+| `masterpieces <UID>` | 查询 UP 主代表作 |
+| `seasons <UID> [--page N] [--page-size N]` | 查询 UP 主合集与系列列表 |
+| `following [UID] [--order attention] [--page N] [--page-size N]` | 关注列表（省略 UID 时查当前登录账号） |
+| `followers [UID] [--page N] [--page-size N]` | 粉丝列表（省略 UID 时查当前登录账号） |
+| `mutuals [--page N] [--page-size N]` | 当前账号互相关注好友 |
+| `likes [UID]` / `coins [UID]` | 最近点赞 / 投币过的视频（省略 UID 时查当前登录账号） |
+| `live <UID>` | 指定用户的直播状态与直播间信息 |
+| `list` | 列出所有 WebUI 用户（**必须在 biliup 服务的工作目录下执行**，直接读写 `data/data.sqlite3`） |
+| `reset-password <USERNAME>` | 重置某个 WebUI 用户的密码并让其所有会话失效；新密码从终端提示输入，或从标准输入读一行 |
 
 ::: warning 这是 WebUI 账号，不是 B 站投稿账号
-`user` 管理的是登录 biliup 管理界面用的账号（v1.2.8 起支持多用户与分级权限）。B 站投稿账号通过扫码或 Cookie 添加，与这套账号体系无关，别弄混。
+`list` / `reset-password` 管理的是登录 biliup 管理界面用的账号（v1.2.8 起支持多用户与分级权限），必须在 biliup 服务的工作目录下执行。B 站投稿账号通过扫码或 Cookie 添加，与这套账号体系无关，别弄混。其余子命令查询的是 B 站公开数据或当前登录 B 站账号（用 `-u/--user-cookie` 或 `--account` 指定凭据），不依赖 biliup 服务在运行。
 :::
 
 示例：
 ```bash
-cd /opt/data                    # 切到 biliup 服务的工作目录
+# B 站用户与社交关系查询
+biliup user me
+biliup user get 546195
+biliup user videos 546195 --order click --page-size 10
+biliup --json user following --page-size 20
+
+# WebUI 管理账号（切到 biliup 服务的工作目录）
+cd /opt/data
 biliup user list
 biliup user reset-password operator
 ```

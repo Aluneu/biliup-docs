@@ -1,5 +1,5 @@
 ---
-description: biliup REST API 与日志 WebSocket：路由、认证与分级权限、B站账号与 WebUI 账号两组用户接口、Fleet 控制面路由、录后合成 / 遮挡 / 上传队列接口、手动上传示例（含必填 id/template_name）与日志频道（upload.log），基于 v1.3.4 源码核对。
+description: biliup REST API 与日志 WebSocket：路由、认证与分级权限、首次注册 Setup Token、B站账号与 WebUI 账号两组用户接口、Fleet 控制面路由、点播下载、录后合成 / 遮挡 / 上传队列接口、手动上传示例（含必填 id/template_name）与日志频道（upload.log），基于 v1.5.1 源码核对。
 ---
 
 # REST API 文档
@@ -28,9 +28,19 @@ biliup server --auth
 
 `--auth` 是布尔开关，不接 `user:pass`。流程：
 
-1. 首次启动没用户时，WebUI 出注册页，用 `POST /v1/users/register` 建管理员；
+1. 首次启动没用户时，WebUI 出注册页，用 `POST /v1/users/register` 建管理员（用户名默认预填 `biliup`，可改，创建后不能改名）。**从非本机环回访问（远程 IP、反向代理、Docker 桥接网络）时首次注册还需要一次性安装令牌（Setup Token）**，见下方说明；
 2. 之后用 `POST /v1/users/login` 登录，基于 Session（Cookie，名 `biliup.sid`，**7 天不活动过期**），登录后浏览器自动带会话；
-3. 退出调 `GET /v1/logout`（也接受 POST）销毁会话。
+3. 退出调 `POST /v1/logout` 销毁会话（v1.3.9 起移除了 `GET /v1/logout`，GET 会返回 405）。
+
+::: warning 首次注册的一次性安装令牌（Setup Token，v1.3.9 起）
+当注册请求不是来自本机环回——对端 IP 非环回、带 `X-Forwarded-For` / `X-Real-IP` / `Forwarded` 等代理头、`Host` / `Origin` 非环回，或 Docker 桥接网络（如 `172.17.0.1`），`POST /v1/users/register` 必须携带 `setup_token`，否则返回 `403`（`需要有效的一次性安装令牌（Setup Token），请查看服务端启动日志`）。
+
+- 令牌默认在服务启动（`--auth` 且尚无管理员）时随机生成，并打印在**启动日志**里，形如 `尚未创建 Web 管理员账户；非本机环回或反向代理访问首次注册须提供一次性安装令牌 (Setup Token): <token>`；Docker 用 `docker logs <容器名>` 查看；
+- 也可以用环境变量 `BILIUP_SETUP_TOKEN` 指定自己的令牌：设置后无论从哪里访问都必须携带它（日志里不再打印明文）；
+- 注册请求体形如 `{"username":"biliup","password":"...","setup_token":"<token>"}`；注册成功后令牌立即作废，不能重放；
+- 尚无用户时 `GET /v1/users/biliup` 返回 `404` 与 `{"setup_token_required": true|false}`，WebUI 据此决定注册页是否显示令牌输入框；
+- 纯本机环回（`127.0.0.1` / `localhost` 且无代理头）首次注册不需要令牌。
+:::
 
 开启 `--auth` 后，所有 `/v1/*` 业务路由经过一层**按路由表的权限校验（默认拒绝）**：
 
@@ -42,7 +52,7 @@ biliup server --auth
 
 > ⚠️ WebUI 管理员账号的用户名**默认预填 `biliup`**（注册时可以改，创建后不能改名），你只需设置密码。它与用于投稿的 B站账号（扫码 / Cookie 添加）是两套不同身份，接口上也分别对应 `/v1/web-users*` 与 `/v1/users*` 两组路由，请勿混淆。
 
-> 没开 `--auth` 时接口没有任何保护（视同超管），登录与用户管理路由不会挂载，生产环境别直接把端口暴露出去。
+> 没开 `--auth` 时接口不做登录校验（视同超管），登录与用户管理路由不会挂载；但自 v1.3.9 起处于**免密模式环回守卫**之下：只接受 `Host` 为 `localhost` / `127.0.0.1` / `[::1]` 且 `Origin` 为空或为本机环回（或 Tauri 桌面端源）的请求，其余返回 `403`（`免密模式仅允许本机环回 Host 访问` / `免密模式拒绝不受信任的跨源请求`）。绑定非环回地址又不开 `--auth` 时服务会直接拒绝启动，生产环境别把端口裸露出去。
 
 ## 接口总览
 
@@ -104,6 +114,18 @@ biliup server --auth
 | POST | `/v1/session-merge-candidates/{id}/dismiss` | 忽略该候选 |
 | POST | `/v1/session-groups` | 手动创建合并分组 |
 
+### 访客分享（v1.3.7 起，公开只读）
+
+`POST /v1/sessions/{id}/share` 签发的单场回放链接走下面三条**不需要登录会话**的端点（仅在服务开启 `--auth` 时挂载；创建分享本身也要求在 `--auth` 下操作）。浏览器拿到 `secret` 后先 `open` 换取路径作用域的 HttpOnly Cookie `replay_grant`，再列分片、按分片播放：
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| POST | `/v1/shared/{id}/open` | 用分享 `secret` 换取只读 Cookie（`replay_grant`，路径限定 `/v1/shared/{id}/`，`SameSite=Strict`）|
+| GET | `/v1/shared/{id}/items` | 列出该场可播放的已结束分片（`id` / `ordinal` / `container` / `state` 与投稿回执）|
+| GET | `/v1/shared/{id}/media/{seg}` | 播放 / 下载某个分片（支持 Range 与沙箱 CSP）|
+
+链接与 Cookie 有效期 7 天；签名绑定**签发时的分片清单指纹**，之后新录制的分片不会进入旧分享。链接无效或过期统一返回 `404` 与「分享链接无效或已过期」；未开启 `--auth` 时创建分享返回 `403`（「请先启用登录保护再创建访客分享」）。
+
 ### 录后合成（v1.3.0 新增）
 
 | 方法 | 路径 | 说明 |
@@ -131,6 +153,7 @@ biliup server --auth
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
+| GET | `/v1/outputs` | 全局成片列表（`editor` / `render` / `clip` 三类）；支持 `state`、`kind`、`id`、`limit`、`offset`，返回 `jobs` 与 `total` |
 | GET | `/v1/outputs/processing` | 正在处理中的成片 |
 | POST | `/v1/outputs/{kind}/{id}/publish/preview` | 发布预览（校验标题 / 分区 / 封面等必填项）|
 | POST | `/v1/outputs/{kind}/{id}/publish` | 发布成片 |
@@ -197,6 +220,25 @@ biliup server --auth
 | POST | `/v1/publish-jobs/resume` | 恢复发布队列 |
 | POST | `/v1/publish-jobs/{jid}/retry` | 重试某条发布任务 |
 | DELETE | `/v1/publish-jobs/{jid}` | 移除某条发布任务 |
+
+### 点播下载（v1.4.0 起）
+
+多平台点播（VOD）下载器接口（WebUI「下载」页与 CLI `biliup download` 的后端）：
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/v1/vod/platforms` | 支持的平台清单 |
+| POST | `/v1/vod/probe` | 探测链接：`{ "url", "page"?, "cookie"? }`，返回标题、分 P 与可用清晰度 / 格式（响应会清空各格式的临时请求头）|
+| GET | `/v1/vod/tasks` | 下载任务列表 |
+| POST | `/v1/vod/tasks` | 新建下载任务（返回 `201`）：`{ "url", "quality"?, "format_id"?, "page"?, "filename"?, "cookie"? }` |
+| GET | `/v1/vod/tasks/{id}` | 任务详情 |
+| DELETE | `/v1/vod/tasks/{id}` | 删除任务（返回 `204`）；`?delete_file=1\|true\|yes` 同时删除已下载文件 |
+| POST | `/v1/vod/tasks/{id}/cancel` | 取消任务 |
+| POST | `/v1/vod/tasks/{id}/retry` | 重试任务 |
+| GET | `/v1/vod/tasks/{id}/file` | 读取 / 下载成品文件（仅已完成任务；`?download=1` 附 `Content-Disposition` 附件头）|
+| POST | `/v1/vod/tasks/{id}/upload` | 把成品加入上传投稿队列（返回 `202`）：`{ "template_id", "title"? }`；任务未完成返回 `409`，模板上传器为 `Noop` 返回 `400` |
+
+> 任务视图里的 `output_path` 只对具备配置编辑权限（`ConfigEdit`）的账号返回，其他角色为 `null`。
 
 ### 全局配置
 
@@ -265,7 +307,7 @@ biliup server --auth
 | POST | `/v1/users/login` | WebUI 用户登录 |
 | POST | `/v1/users/register` | WebUI 用户注册（首个账号用户名默认预填 `biliup`，可改）|
 | GET | `/v1/users/biliup` | 检查默认管理账号是否已存在 |
-| GET / POST | `/v1/logout` | 退出登录，销毁会话 |
+| POST | `/v1/logout` | 退出登录，销毁会话（v1.3.9 起不再接受 GET，返回 405）|
 
 ### B站扫码登录
 
@@ -310,6 +352,7 @@ biliup server --auth
 | GET | `/v1/fleet/nodes` | 节点列表与状态 |
 | DELETE | `/v1/fleet/nodes/{id}` | 移除（吊销）节点 |
 | PUT | `/v1/fleet/nodes/{id}/labels` | 设置节点标签 |
+| PUT | `/v1/fleet/nodes/{id}/trust-room-settings` | 一次性信任该节点上报的全部房间录制设置（旧成员升级后免去逐个房间审批）；需要 `streamer.hooks` 权限 |
 | GET / PUT | `/v1/fleet/nodes/{id}/config` | 查看 / 下发节点配置覆写 |
 | POST | `/v1/fleet/local-node` | 让控制面本机也作为录制节点 |
 | GET / POST | `/v1/fleet/join-tokens` | 加入票据列表 / 新建票据（`bfleet` 开头）|
@@ -319,6 +362,7 @@ biliup server --auth
 | POST | `/v1/fleet/rooms/{id}/assign` | 手动指派房间到节点 |
 | POST | `/v1/fleet/rooms/{id}/force` | 强制释放房间的节点占用 |
 | POST | `/v1/fleet/rooms/{id}/pause` | 暂停 / 恢复房间调度 |
+| POST | `/v1/fleet/sources/{source}/rooms/{id}/stop` | 停止「来源节点 + 本地房间行」上的房间（请求体带 `url`）；用于节点上尚未被控制面托管的房间，已托管的房间返回 `409` 并提示在房间行暂停 |
 | GET / POST | `/v1/fleet/templates` | 房间模板列表 / 新建 |
 | PUT / DELETE | `/v1/fleet/templates/{id}` | 更新 / 删除模板 |
 | GET | `/v1/fleet/accounts` | 可下发的 B站账号列表 |
@@ -345,6 +389,8 @@ biliup server --auth
 | POST | `/v1/node/ha/sessions/{key}/{action}` | 会话级手工动作 |
 | DELETE | `/v1/node/revoked` | 确认被移除状态并清理 |
 | POST | `/v1/node/revoked/resume` | 恢复被控制面暂停的受管主播 |
+| GET | `/v1/node/pending` | 本机尚未被控制面托管的监控房间列表（等待上报设置 / 接管）|
+| POST | `/v1/node/pending/{id}/stop` | 暂停本机未托管的监控房间（请求体带 `url`）；已被托管返回 `409` |
 
 ### 自动切片（实验）
 

@@ -1,5 +1,5 @@
 ---
-description: Docker 进阶部署基线：Compose、反向代理、健康检查、资源限制、备份与升级，基于 v1.3.4 核对，含安全清理注意事项。
+description: Docker 进阶部署基线：Compose、反向代理、健康检查、资源限制、环境变量、备份与升级，含安全清理注意事项。
 ---
 
 # Docker 进阶部署指南
@@ -145,12 +145,13 @@ volumes:
 | `RUST_LOG` | 日志过滤（等价于 `--rust-log` / `loggers_level`） | `tower_http=debug,info` |
 | `BILIUP_JOIN_TICKET` | 节点加入控制面时使用的票据 | - |
 | `BILIUP_AUTO_CLIP_API_KEY` | 自动剪辑调用模型接口的密钥 | - |
+| `BILIUP_SETUP_TOKEN` | 首次注册（非环回 / 反代 / Docker 访问）必须提供的一次性安装令牌；不设则启动时随机生成并打印在日志里（v1.3.9 起） | - |
 
 ::: warning
-端口用命令行 `--port` 设置，配置在 WebUI「空间配置」里改；**不存在** `BILIUP_PORT` / `BILIUP_CONFIG` 这两个服务端变量。
+端口用命令行 `--port` 设置，配置在 WebUI「空间配置」里改；服务端**不存在** `BILIUP_PORT` / `BILIUP_CONFIG` 这类环境变量。官方 `docker-compose.yml` 里的 `BILIUP_BIND` / `BILIUP_PORT` 只是 Compose 的插值变量（决定宿主机映射地址与端口，默认 `127.0.0.1:19159`），不会传进容器内的 biliup 进程。
 :::
 
-> 💡 认证通过 `--auth` 参数开启，首次访问 WebUI 时自行设置管理员用户名（默认预填 `biliup`，可改）与密码，无需额外环境变量。
+> 💡 认证通过 `--auth` 参数开启，首次访问 WebUI 时自行设置管理员用户名（默认预填 `biliup`，可改）与密码。通过 Docker 端口映射或反向代理首次访问时，注册页还会要求填写 **Setup Token**（`docker logs <容器名> 2>&1 | grep "Setup Token"` 可查到；或用 `BILIUP_SETUP_TOKEN` 预设），纯本机环回访问才免填。详见 [REST API · 认证说明](/guide/reference/rest-api.html#认证说明)。
 
 ---
 
@@ -241,6 +242,8 @@ Caddy 会自动申请和续期 Let's Encrypt 证书，无需额外配置。
 ### 1. 开启登录认证并设置密码
 
 `docker-compose.yml` 的 `command` 中已包含 `--auth` 参数（见上方基础配置）。`--auth` 仅控制是否开启登录认证，不接收密码；服务启动后**首次访问 WebUI 时自行设置管理员用户名（默认预填 `biliup`，可以改，创建后不能改名）与密码**。
+
+> 🔐 经 Docker 端口映射或反向代理首次访问不属于本机环回，注册页会要求填写**一次性安装令牌（Setup Token）**：用 `docker logs <容器名> 2>&1 | grep "Setup Token"` 从启动日志取出，或启动时用 `BILIUP_SETUP_TOKEN` 自定义（v1.3.9 起）。注册成功后令牌立即作废。
 
 > ⚠️ WebUI 管理员账号与用于投稿的 B站账号（扫码 / Cookie 添加）是两套不同身份，请勿混淆。
 
